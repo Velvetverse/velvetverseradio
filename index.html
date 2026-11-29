@@ -3579,34 +3579,38 @@ function velvetVerseCoverFor(artist, song) {
   return match ? 'covers/velvetverse/' + encodeURIComponent(match[1]).replace(/%2F/g, '/') : null;
 }
 
+const rubricCovers = [
+  {terms:['top 5 latino','top cinco latino'],file:'Top 5 Latino.png.webp'},
+  {terms:['backstage legends'],file:'backstage-legends-logo.png.webp'},
+  {terms:['brasil de norte a sul'],file:'brasil-de-norte-a-sul-logo.png.webp'},
+  {terms:['um futuro proximo'],file:'logo-um-futuro-proximo.png.webp'},
+  {terms:['e se'],file:'logo-e-se.png.webp'},
+  {terms:['bau de historia','bau de historias'],file:'Bau de Historias logo.png.webp'},
+  {terms:['arquivos do inexplicavel'],file:'arquivos-do-inexplicavel-logo.png.webp'},
+  {terms:['discos pedidos'],file:'Discos Pedidos Neon Radio Show.png.webp'},
+  {terms:['open stage'],file:'Open Stage_ Novos Talentos.png.webp'}
+];
+function rubricCoverFor(artist, song) {
+  const title = normalizeVelvetTitle(song);
+  const name = normalizeVelvetTitle(artist);
+  const match = rubricCovers.find(item => item.terms.some(term => {
+    // Short program name must match a title prefix or a known host.
+    if (term === 'e se') return (title === term || (/^e se (ep|episodio|episode|\d+)( |$)/.test(title)) || (name === 'rui freitas' && title.startsWith('e se ')));
+    return (' '+title+' ').includes(' '+term+' ');
+  }));
+  return match ? encodeURIComponent(match.file) : null;
+}
+
 async function updateLiveArtwork(artist, song) {
-
   const key = (artist + '|' + song).toLowerCase();
-
   if (key === liveLastTrack) return;
-
   liveLastTrack = key;
-
-  const rubricCovers = [{"terms":["top 5 latino"],"file":"Top 5 Latino.png.webp"},{"terms":["backstage legends"],"file":"backstage-legends-logo.png.webp"},{"terms":["brasil de norte a sul"],"file":"brasil-de-norte-a-sul-logo.png.webp"},{"terms":["um futuro proximo"],"file":"logo-um-futuro-proximo.png.webp"},{"terms":["e se"],"file":"logo-e-se.png.webp"},{"terms":["bau de historia","bau de historias"],"file":"Bau de Historias logo.png.webp"}];
-  const rubricTitle = normalizeVelvetTitle(song);
-  const rubric = rubricCovers.find(item => item.terms.some(term => rubricTitle.includes(term)));
-  if (rubric) {
-    const cover = encodeURIComponent(rubric.file);
-    liveArtwork.src = cover;
-    miniArtwork.src = cover;
+  const rubricCover = rubricCoverFor(artist, song);
+  if (rubricCover) {
+    liveArtwork.src = rubricCover;
+    miniArtwork.src = rubricCover;
     return;
   }
-
-  // Capa oficial quando o ficheiro do programa Discos Pedidos está no ar.
-  if (normalizeVelvetTitle(song).includes('discos pedidos')) {
-    const cover = 'Discos%20Pedidos%20Neon%20Radio%20Show.png.webp';
-    liveArtwork.src = cover;
-    miniArtwork.src = cover;
-    return;
-  }
-
-
-
 
   const localCover = velvetVerseCoverFor(artist, song);
   if (localCover) {
@@ -3616,6 +3620,7 @@ async function updateLiveArtwork(artist, song) {
   }
 
   liveArtwork.src = 'logo.png.webp';
+  miniArtwork.src = 'logo.png.webp';
 
   try {
 
@@ -3631,12 +3636,14 @@ async function updateLiveArtwork(artist, song) {
     const data = await res.json();
 
     const image = data.results?.[0]?.artworkUrl100;
+    if (liveLastTrack !== key) return;
 
     if (image) {
       liveArtwork.src = image.replace('100x100bb', '600x600bb');
     }
 miniArtwork.src = liveArtwork.src;
   } catch (e) {
+    if (liveLastTrack !== key) return;
     liveArtwork.src = 'logo.png.webp';
     miniArtwork.src = 'logo.png.webp';
   }
@@ -3862,7 +3869,8 @@ async function updateLiveTrack() {
     miniArtist.textContent = display.artist;
     miniSong.textContent = display.song;
 
-    if (display.technical) {
+    if (display.technical && !rubricCoverFor(artist, song)) {
+      liveLastTrack = '';
       liveArtwork.src = 'logo.png.webp';
       miniArtwork.src = 'logo.png.webp';
     } else {
@@ -3880,10 +3888,15 @@ liveArtwork.addEventListener('error', () => {
   }
 });
 
+miniArtwork.addEventListener('error', () => {
+  if (!miniArtwork.src.endsWith('/logo.png.webp')) miniArtwork.src = 'logo.png.webp';
+});
 updateLiveTrack();
 
 setInterval(updateLiveTrack, 10000);
     async function getRecentArtwork(artist, song) {
+  const rubricCover = rubricCoverFor(artist, song);
+  if (rubricCover) return rubricCover;
   const localCover = velvetVerseCoverFor(artist, song);
   if (localCover) return localCover;
 
@@ -3990,9 +4003,10 @@ async function updateRecentTracks() {
       row.querySelector('.track-time').textContent = '';
 
       const cover = row.querySelector('.track-cover');
-      cover.src = display.technical
+      cover.onerror = () => { cover.onerror = null; cover.src = 'logo.png.webp'; };
+      cover.src = rubricCoverFor(artist, song) || (display.technical
         ? 'logo.png.webp'
-        : await getRecentArtwork(artist, song);
+        : await getRecentArtwork(artist, song));
     }
 
   } catch (e) {
