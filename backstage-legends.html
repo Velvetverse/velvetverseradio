@@ -304,6 +304,22 @@ type="audio/mpeg">
 </h2>
 
 <section class="story-list">
+<button type="button" class="story-card upcoming-backstage" data-backstage-release="13" aria-pressed="false">
+<img src="backstage-ep13-bon-jovi.webp" alt="Backstage Legends — Bon Jovi" loading="lazy">
+<span class="story-card-content">
+<strong class="backstage-number">EPISÓDIO 13</strong>
+<strong class="backstage-name">Bon Jovi</strong>
+<span class="backstage-release-state"></span>
+</span>
+</button>
+<button type="button" class="story-card upcoming-backstage" data-backstage-release="12" aria-pressed="false">
+<img src="backstage-ep12-queen.webp" alt="Backstage Legends — Queen" loading="lazy">
+<span class="story-card-content">
+<strong class="backstage-number">EPISÓDIO 12</strong>
+<strong class="backstage-name">Queen</strong>
+<span class="backstage-release-state"></span>
+</span>
+</button>
 <button type="button" class="story-card upcoming-backstage" data-backstage-release="11" aria-pressed="false">
 <img src="ChatGPT Image Nov 2, 2026, 01_50_35 PM-4.png.webp" alt="Backstage Legends — Trovante" loading="lazy">
 <span class="story-card-content">
@@ -495,7 +511,7 @@ onclick="changeStory(
 </div>
 
 <script>
-const backstageUpcoming=[{"title":"Eagles","cover":"ChatGPT Image Nov 2, 2026, 01_50_32 PM-1.png.webp","file":"BACKSTAGE-EP08-EAGLES-FINAL.mp3","release":"2026-11-08T15:00","pt":"Os Eagles, das origens na Califórnia ao sucesso mundial, numa viagem pelos álbuns, pelas canções e pelo legado de uma das bandas mais marcantes do rock.","en":"The Eagles: from their Californian beginnings to worldwide success, exploring the albums, songs and legacy of one of rock's defining bands.","number":8,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-EP08-EAGLES-FINAL.mp3"},{"title":"Pink Floyd","cover":"ChatGPT Image Nov 2, 2026, 01_50_33 PM-2.png.webp","file":"BACKSTAGE-PINK-FLOYD-FINAL.mp3","release":"2026-11-15T15:00","pt":"A história dos Pink Floyd: a experimentação musical, os grandes álbuns, as mudanças na banda e a influência que deixaram na história do rock.","en":"The story of Pink Floyd: musical experimentation, landmark albums, changes within the band and their enduring influence on rock.","number":9,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-PINK-FLOYD-FINAL.mp3"},{"title":"Rui Veloso","cover":"ChatGPT Image Nov 2, 2026, 01_50_34 PM-3.png.webp","file":"BACKSTAGE-RUI-VELOSO-FINAL.mp3","release":"2026-11-22T15:00","pt":"Uma viagem pela carreira de Rui Veloso, pelas canções que marcaram gerações e pelo seu lugar especial na história do rock português.","en":"Explore Rui Veloso's career, the songs that shaped generations and his special place in the history of Portuguese rock.","number":10,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-RUI-VELOSO-FINAL.mp3"},{"title":"Trovante","cover":"ChatGPT Image Nov 2, 2026, 01_50_35 PM-4.png.webp","file":"BACKSTAGE-TROVANTE-FINAL.mp3","release":"2026-11-29T15:00","pt":"Descobrimos a história dos Trovante, as suas canções e a forma como marcaram a música portuguesa com uma identidade inconfundível.","en":"Discover the history of Trovante, their songs and the distinctive mark they left on Portuguese music.","number":11,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-TROVANTE-FINAL.mp3"}];
+const backstageUpcoming=[{"title":"Eagles","cover":"ChatGPT Image Nov 2, 2026, 01_50_32 PM-1.png.webp","file":"BACKSTAGE-EP08-EAGLES-FINAL.mp3","release":"2026-11-08T15:00","pt":"Os Eagles, das origens na Califórnia ao sucesso mundial, numa viagem pelos álbuns, pelas canções e pelo legado de uma das bandas mais marcantes do rock.","en":"The Eagles: from their Californian beginnings to worldwide success, exploring the albums, songs and legacy of one of rock's defining bands.","number":8,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-EP08-EAGLES-FINAL.mp3"},{"title":"Pink Floyd","cover":"ChatGPT Image Nov 2, 2026, 01_50_33 PM-2.png.webp","file":"BACKSTAGE-PINK-FLOYD-FINAL.mp3","release":"2026-11-15T15:00","pt":"A história dos Pink Floyd: a experimentação musical, os grandes álbuns, as mudanças na banda e a influência que deixaram na história do rock.","en":"The story of Pink Floyd: musical experimentation, landmark albums, changes within the band and their enduring influence on rock.","number":9,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-PINK-FLOYD-FINAL.mp3"},{"title":"Rui Veloso","cover":"ChatGPT Image Nov 2, 2026, 01_50_34 PM-3.png.webp","file":"BACKSTAGE-RUI-VELOSO-FINAL.mp3","release":"2026-11-22T15:00","pt":"Uma viagem pela carreira de Rui Veloso, pelas canções que marcaram gerações e pelo seu lugar especial na história do rock português.","en":"Explore Rui Veloso's career, the songs that shaped generations and his special place in the history of Portuguese rock.","number":10,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-RUI-VELOSO-FINAL.mp3"},{"title":"Trovante","cover":"ChatGPT Image Nov 2, 2026, 01_50_35 PM-4.png.webp","file":"BACKSTAGE-TROVANTE-FINAL.mp3","release":"2026-11-29T15:00","pt":"Descobrimos a história dos Trovante, as suas canções e a forma como marcaram a música portuguesa com uma identidade inconfundível.","en":"Discover the history of Trovante, their songs and the distinctive mark they left on Portuguese music.","number":11,"src":"https://podcasts.velvetverseradio.com/BACKSTAGE-TROVANTE-FINAL.mp3"},{"number":12,"title":"Queen","cover":"backstage-ep12-queen.webp","file":"12 BACKSTAGE-LEGENDS-EP12-QUEEN-FINAL.mp3","release":"2026-12-06T15:00","pt":"Das origens dos Queen ao Live Aid e ao legado de Freddie Mercury, uma viagem pelos bastidores de uma banda que mudou o rock.","en":"From Queen's beginnings to Live Aid and Freddie Mercury's legacy, a journey behind the scenes of a band that changed rock.","src":"https://podcasts.velvetverseradio.com/12%20BACKSTAGE-LEGENDS-EP12-QUEEN-FINAL.mp3"},{"number":13,"title":"Bon Jovi","cover":"backstage-ep13-bon-jovi.webp","file":"13 BACKSTAGE-LEGENDS-EP13-BON-JOVI-FINAL.mp3","release":"2026-12-13T15:00","pt":"De Nova Jérsia aos maiores palcos do mundo, a história dos Bon Jovi, dos seus grandes êxitos e da capacidade de se reinventarem.","en":"From New Jersey to the world's biggest stages, the story of Bon Jovi, their greatest hits and their ability to reinvent themselves.","src":"https://podcasts.velvetverseradio.com/13%20BACKSTAGE-LEGENDS-EP13-BON-JOVI-FINAL.mp3"}];
 const backstageTranslations={"Bonnie Tyler":"In this special tribute, we celebrate Bonnie Tyler's remarkable career, from her early days to worldwide hits such as Total Eclipse of the Heart and Holding Out for a Hero, and remember her musical legacy.","Dire Straits":"Discover the remarkable story of Dire Straits, from Mark Knopfler's early days in London to worldwide success with Sultans of Swing, and the band's lasting influence.","AC/DC":"Follow AC/DC from their earliest Sydney concerts to global success, through the loss of Bon Scott, Brian Johnson's arrival and some of the greatest anthems in rock history.","Scorpions • Parte 2":"Part two follows Scorpions through their international success, albums, changes and challenges, and the lasting legacy of one of rock's great bands.","Scorpions • Parte 1":"The story of Scorpions, from their early years in Germany to their biggest international hits and their rise to worldwide rock fame.","Def Leppard":"From Sheffield rehearsals to worldwide success, explore Def Leppard's journey through Rick Allen's life-changing accident and the band's determination to carry on.","Leo Sayer":"Discover the remarkable story of Leo Sayer, the moments behind his career, his greatest hits and the memories he created for generations."};
 const queenPt="Nesta edição de Backstage Legends viajamos pela extraordinária história dos Queen, desde a formação da banda em Londres até se tornarem um dos maiores nomes da história do rock. Recordamos Freddie Mercury, Brian May, Roger Taylor e John Deacon, os grandes êxitos, os momentos marcantes e o legado inesquecível que continua a inspirar milhões de fãs em todo o mundo.";
 const queenEn="Explore the extraordinary story of Queen, from the band's early days in London to becoming one of rock's greatest names. We revisit Freddie Mercury, Brian May, Roger Taylor and John Deacon, their biggest hits, defining moments and enduring legacy.";
@@ -504,6 +520,7 @@ const mainPlayer=document.getElementById('mainPlayer'),mainAudio=document.getEle
 let selected=queenFeature;
 const clockToronto=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function torontoStamp(){const p=Object.fromEntries(clockToronto.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute}
+function releaseDateLabel(ep,lang,short=false){return new Intl.DateTimeFormat(lang==='en'?'en-US':'pt-PT',{month:short&&lang==='en'?'short':'long',day:'numeric',timeZone:'UTC'}).format(new Date(ep.release.slice(0,10)+'T12:00:00Z'))}
 function released(ep){return !ep.release||torontoStamp()>=ep.release}
 function latestEpisode(){return [...backstageUpcoming].reverse().find(released)||queenFeature}
 function getLang(){try{return localStorage.getItem('vv_site_lang')==='en'?'en':'pt'}catch(e){return 'pt'}}
@@ -515,8 +532,8 @@ function refreshLabels(){
  const ep=backstageUpcoming.find(x=>x.number===Number(card.dataset.backstageRelease));
  card.querySelector('.backstage-number').textContent=(lang==='en'?'EPISODE ':'EPISÓDIO ')+String(ep.number).padStart(2,'0');
  const day=Number(ep.release.slice(8,10));
- card.querySelector('.backstage-release-state').textContent=released(ep)?(lang==='en'?'▶ Available to listen':'▶ Disponível para ouvir'):(lang==='en'?'Available Nov '+day+' after 3 PM':'Disponível a '+day+' de novembro, após as 15h00');
- card.setAttribute('aria-pressed',String(selected.title===ep.title));
+ card.querySelector('.backstage-release-state').textContent=released(ep)?(lang==='en'?'▶ Available to listen':'▶ Disponível para ouvir'):(lang==='en'?'Available '+releaseDateLabel(ep,'en',true)+' after 3 PM':'Disponível a '+releaseDateLabel(ep,'pt')+', após as 15h00');
+ card.setAttribute('aria-pressed',String(selected.number===ep.number));
  });
 }
 function displayEpisode(ep,scroll=false){
@@ -527,7 +544,7 @@ function displayEpisode(ep,scroll=false){
  mainPlayer.hidden=!available;pending.hidden=available;
  if(available){mainAudio.src=ep.src;mainPlayer.load()}else{
  const day=Number(ep.release.slice(8,10));
- pending.textContent=getLang()==='en'?'🎙️ Available on November '+day+', after 3:00 PM (Toronto).':'🎙️ Disponível a '+day+' de novembro, depois das 15h00 (Toronto).';
+ pending.textContent=getLang()==='en'?'🎙️ Available on '+releaseDateLabel(ep,'en')+', after 3:00 PM (Toronto).':'🎙️ Disponível a '+releaseDateLabel(ep,'pt')+', depois das 15h00 (Toronto).';
  }
  refreshLabels();
  if(scroll)document.getElementById('featuredEpisode').scrollIntoView({behavior:'smooth',block:'start'});
