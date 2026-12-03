@@ -2749,7 +2749,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
   </div>
 </div>
 <div id="noticias" class="section"><div class="vv-news-live"><iframe id="vvNewsFrame" title="VelvetVerse Notícias" src="noticias.html?embed=1&amp;v=20261122-cop31-banner-benfica" loading="lazy" class="vv-news-live-frame" scrolling="no"></iframe></div></div>
-<div id="magazine" class="section"><div class="vv-news-live"><iframe id="vvMagazineFrame" title="VelvetVerse Magazine" src="magazine.html?embed=1&amp;v=20261122-tour-editorial" loading="lazy" class="vv-news-live-frame" scrolling="no"></iframe></div></div>
+<div id="magazine" class="section"><div class="vv-news-live"><iframe id="vvMagazineFrame" title="VelvetVerse Magazine" src="magazine.html?embed=1&amp;v=20261202-home-reset" loading="lazy" class="vv-news-live-frame" scrolling="no"></iframe></div></div>
 <div id="open-stage-emissoes" class="section"><div class="vv-news-live"><iframe id="vvOpenArchiveFrame" title="Open Stage — Arquivo de Emissões" src="open-stage-emissoes.html?embed=1&amp;v=20261123-broadcast-summary" loading="lazy" class="vv-news-live-frame" scrolling="no"></iframe></div></div>
 <div id="gallery" class="section">
   <div class="panel">
@@ -3166,6 +3166,12 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     const newsFrame = document.getElementById('vvNewsFrame');
     if (newsFrame && newsFrame.contentWindow) {
       newsFrame.contentWindow.postMessage({type:'vv-news-home'},location.origin);
+    }
+  }
+  if (id === 'magazine') {
+    const magazineFrame = document.getElementById('vvMagazineFrame');
+    if (magazineFrame && magazineFrame.contentWindow) {
+      magazineFrame.contentWindow.postMessage({type:'vv-magazine-home'},location.origin);
     }
   }
   if (id === 'top5latino') {
