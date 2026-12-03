@@ -109,6 +109,6 @@ function vvMagazineResize(){
 window.addEventListener('load',vvMagazineResize);
 window.addEventListener('resize',vvMagazineResize);
 if('ResizeObserver' in window){new ResizeObserver(vvMagazineResize).observe(document.body)}
-window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.type==='vv-magazine-lang'&&(e.data.lang==='pt'||e.data.lang==='en')){lang=e.data.lang;render();requestAnimationFrame(vvMagazineResize)}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.type==='vv-magazine-home'){scrollRestore=0;closeArticle();window.scrollTo(0,0);return}if(e.data.type==='vv-magazine-lang'&&(e.data.lang==='pt'||e.data.lang==='en')){lang=e.data.lang;render();requestAnimationFrame(vvMagazineResize)}});
 render();if(location.hash){const id=decodeURIComponent(location.hash.slice(1));if(ITEMS.some(x=>x.id===id))openArticle(id)}
 </script></body></html>
