@@ -2489,6 +2489,42 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 </div>
 
       <div class="panel recent-panel">
+<style id="vv-temporary-notice-css">
+#vv-temporary-listener-notice{display:none}
+.recent-panel.vv-notice-active > .panel-heading,.recent-panel.vv-notice-active > #recentTracks{display:none!important}
+.recent-panel.vv-notice-active > #vv-temporary-listener-notice{display:block}
+#vv-temporary-listener-notice{font-size:14px;line-height:1.4;color:#eee}
+#vv-temporary-listener-notice h2{font-size:20px;color:#d6a5ff;margin:0 0 10px}
+#vv-temporary-listener-notice p{margin:0 0 9px}
+#vv-temporary-listener-notice h3{font-size:14px;color:#d6a5ff;margin:9px 0 3px}
+#vv-temporary-listener-notice ul{margin:0 0 6px;padding-left:20px}
+#vv-temporary-listener-notice .vv-notice-sign{color:#d6a5ff;font-weight:700;margin:0}
+</style>
+<div id="vv-temporary-listener-notice" role="region" aria-label="VelvetVerse Radio">
+<h2><span class="vv-i18n" data-pt="COMUNICADO AOS OUVINTES" data-en="IMPORTANT NOTICE TO OUR LISTENERS">COMUNICADO AOS OUVINTES</span></h2>
+<p><span class="vv-i18n" data-pt="Devido a uma avaria regional na rede de Internet, por motivos totalmente alheios à VelvetVerse Radio, não nos foi possível transmitir alguns dos programas previstos para este fim-de-semana." data-en="Due to a regional Internet outage, caused by circumstances entirely beyond VelvetVerse Radio’s control, we were unable to broadcast some of our scheduled programmes this weekend.">Devido a uma avaria regional na rede de Internet, por motivos totalmente alheios à VelvetVerse Radio, não nos foi possível transmitir alguns dos programas previstos para este fim-de-semana.</span></p>
+<p><strong><span class="vv-i18n" data-pt="O problema encontra-se ultrapassado e a nossa emissão foi integralmente restabelecida." data-en="The issue has been overcome and our broadcasting service has been fully restored.">O problema encontra-se ultrapassado e a nossa emissão foi integralmente restabelecida.</span></strong></p>
+<h3><span class="vv-i18n" data-pt="Sábado, 12 de Dezembro" data-en="Saturday, December 12">Sábado, 12 de Dezembro</span></h3>
+<ul><li>Brasil de Norte a Sul — Pará</li><li>Open Stage — EP05</li><li>Arquivos do Inexplicável</li></ul>
+<h3><span class="vv-i18n" data-pt="Domingo, 13 de Dezembro" data-en="Sunday, December 13">Domingo, 13 de Dezembro</span></h3>
+<ul><li>Backstage Legends — Queen</li></ul>
+<p><span class="vv-i18n" data-pt="Todos os programas serão transmitidos nos seus horários habituais." data-en="All programmes will be broadcast at their usual times.">Todos os programas serão transmitidos nos seus horários habituais.</span></p>
+<p><span class="vv-i18n" data-pt="Lamentamos o incómodo causado e agradecemos a compreensão, a paciência e a fidelidade dos nossos ouvintes." data-en="We apologise for the inconvenience and thank our listeners for their understanding, patience and continued support.">Lamentamos o incómodo causado e agradecemos a compreensão, a paciência e a fidelidade dos nossos ouvintes.</span></p>
+<p class="vv-notice-sign">VelvetVerse Radio — Music Never Stops</p>
+</div>
+<script id="vv-temporary-notice-js">
+(function(){
+ const panel=document.getElementById('vv-temporary-listener-notice').parentElement;
+ const expiry=Date.parse('2026-12-09T00:00:00-05:00');
+ function sync(){panel.classList.toggle('vv-notice-active',Date.now()<expiry);}
+ sync();
+ const remaining=expiry-Date.now();
+ if(remaining>0)setTimeout(sync,remaining);
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pageshow',sync);
+})();
+</script>
+
 
         <div class="panel-heading">
           <h2><span class="vv-i18n" data-pt="♫ Últimas 5 músicas" data-en="♫ Last 5 Tracks">♫ Últimas 5 músicas</span></h2>
