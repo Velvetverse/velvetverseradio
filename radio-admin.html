@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Central de Administração — VelvetVerse Radio</title><style>
 :root{font-family:system-ui,Arial,sans-serif;color-scheme:dark;background:#100a1a;color:#f9f2ff}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1170px;margin:auto}header{padding:25px 0;border-bottom:1px solid #583073;margin-bottom:24px}h1{font-size:clamp(25px,4vw,39px);margin:8px 0}h2{margin:8px 0 16px}a{color:#edb9ff}.muted{color:#bcaacb}button,input,select{font:inherit;border-radius:9px;padding:11px}button{background:#992dbe;border:0;color:white;cursor:pointer}button.secondary{background:#403051}input,select{background:#21152f;border:1px solid #694982;color:white;max-width:100%}.panel{background:#1d132b;border:1px solid #52336a;border-radius:15px;padding:20px;margin:16px 0}.tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs button.active{background:#bd4ce6}.hidden{display:none!important}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}@media(max-width:700px){.cards{grid-template-columns:1fr}}.card{background:#2a1b3b;border-radius:10px;padding:20px}.metric{font-size:32px;font-weight:750}.line{border-top:1px solid #513568;padding:12px 0;overflow-wrap:anywhere}.line:first-child{border-top:0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 24px}.error{color:#ff9f9f}.good{color:#a6ffc4}label{display:block;margin-bottom:5px}#message{margin-top:15px}a.cardlink{display:inline-block;padding:12px 16px;background:#57316f;border-radius:8px;text-decoration:none}small{color:#c8b6d1}.request-counter{margin:16px 0;padding:14px 16px;border:1px solid #54346a;border-radius:10px;background:#261936}.request-counter strong{display:block;margin-bottom:9px}.request-track{height:10px;background:#473052;border-radius:20px;overflow:hidden;margin-bottom:8px}.request-fill{height:100%;background:#b347db;border-radius:20px}</style></head><body><main>
-<header><small>VELVETVERSE RADIO · ACESSO PRIVADO</small><h1>Central de Administração</h1><p class="muted">Open Stage · Discos Pedidos · Top 5 Latino</p></header>
+<header><small>VELVETVERSE RADIO · ACESSO PRIVADO</small><h1>Central de Administração</h1><p class="muted">Open Stage · Discos Pedidos · Top 5 Latino · Comments · Contact</p></header>
 <section class="panel" id="login"><h2>Entrar</h2><form id="form"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Palavra-passe</label><input id="password" type="password" required autocomplete="current-password"><p><button>Entrar</button></p></form><small>Usa a mesma conta de administrador do Open Stage.</small></section>
-<section id="private" class="hidden"><div class="tabs"><button data-tab="overview" class="active">Visão geral</button><button data-tab="stage">🎤 Open Stage</button><button data-tab="requests">💿 Discos Pedidos</button><button data-tab="top5">🏆 Top 5 Latino</button><button id="refresh" class="secondary">Atualizar</button><button id="logout" class="secondary">Sair</button></div><div id="section" class="panel"></div></section><p id="message" role="status" aria-live="polite"></p>
+<section id="private" class="hidden"><div class="tabs"><button data-tab="overview" class="active">Visão geral</button><button data-tab="stage">🎤 Open Stage</button><button data-tab="requests">💿 Discos Pedidos</button><button data-tab="top5">🏆 Top 5 Latino</button><button data-tab="comments">💬 Comments</button><button data-tab="contacts">✉️ Contact</button><button id="refresh" class="secondary">Atualizar</button><button id="logout" class="secondary">Sair</button></div><div id="section" class="panel"></div></section><p id="message" role="status" aria-live="polite"></p>
 </main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const base='https://bxndpplrxplszhaxules.supabase.co',key='sb_publishable_5yb8Ij6FevaAk9r3IOrmYQ_BYs_5Aou',client=createClient(base,key),$=id=>document.getElementById(id);let data=null,tab='overview',query='',edition='',sunday='';
@@ -10,7 +10,7 @@ const node=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent
 function msg(value,error=false){$('message').textContent=value;$('message').className=error?'error':'good'}
 function line(parent,...parts){const el=node('div','','line');parts.forEach(x=>el.append(x));parent.append(el);return el}
 function p(v){return node('p',v)}function detail(label,value){const el=node('span');el.append(node('strong',label+': '),document.createTextNode(value??'—'));return el}
-const date=v=>v?new Date(v).toLocaleString('pt-PT'):'—';
+const date=v=>v?new Date(v).toLocaleString('pt-PT',{timeZone:'America/Toronto'}):'—';
 const songNames=new Map();
 function editionLabel(raw){
  const source=String(raw||'');
@@ -32,8 +32,41 @@ async function loadSongNames(){
  }));
  if(tab==='top5')render();
 }
+let busy=false;
+async function changeRecord(kind,id,action){
+ if(busy)return;
+ if(action==='delete'&&!confirm('Eliminar definitivamente este registo?'))return;
+ busy=true;
+ try{
+ const {data:{session}}=await client.auth.getSession();
+ if(!session)throw Error('Sessão terminada.');
+ const resp=await fetch(base+'/functions/v1/velvetverse-admin-overview',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:key,'Content-Type':'application/json'},body:JSON.stringify({kind,id:String(id),action})});
+ const result=await resp.json();
+ if(!resp.ok||!result.ok)throw Error(result.error||'Não foi possível guardar a alteração.');
+ await load();
+ }catch(e){msg(e.message,true)}finally{busy=false}
+}
+function recordButton(label,kind,id,action){const b=node('button',label,action==='delete'?'secondary':'');b.type='button';b.onclick=()=>changeRecord(kind,id,action);return b}
+function renderInbox(section,kind){
+ const comments=kind==='comments';
+ const items=(comments?data.comments:data.contacts)||[];
+ section.append(node('h2',comments?'Comments — Moderação':'Contact — Mensagens privadas'));
+ section.append(p(comments?'Comentários por aprovar: '+(data.pendingComments??0):'Mensagens novas: '+(data.newContacts??0)));
+ if(!items.length){section.append(p('Nenhum registo recebido.'));return}
+ for(const x of items){
+ const row=line(section,node('strong',x.name),p(date(x.created_at)+' · '+(comments?(x.approved?'Aprovado':'Por aprovar'):({new:'Nova',read:'Lida',replied:'Respondida'}[x.status]||x.status))));
+ if(!comments){row.append(p('Email: '+x.email))}
+ const body=p(comments?x.comment:x.message);body.style.whiteSpace='pre-wrap';row.append(body);
+ if(comments&&x.photo){const photo=p('Fotografia indicada: '+x.photo);row.append(photo)}
+ const actions=node('div','','tabs');
+ if(comments)actions.append(recordButton(x.approved?'Retirar aprovação':'Aprovar',kind,x.id,x.approved?'unapprove':'approve'));
+ else for(const [status,label] of [['new','Marcar como nova'],['read','Marcar como lida'],['replied','Marcar como respondida']])if(x.status!==status)actions.append(recordButton(label,kind,x.id,status));
+ actions.append(recordButton('Eliminar',kind,x.id,'delete'));row.append(actions);
+ }
+}
 function render(){if(!data)return;const section=$('section');section.replaceChildren();
-if(tab==='overview'){section.append(node('h2','Resumo da Rádio'));const cards=node('div','','cards');for(const [name,count] of [['Candidaturas Open Stage',data.stage.length],['Pedidos de músicas (últimos até 1000)',data.requests.length],['Votos Top 5 (edições carregadas)',data.top5.reduce((sum,x)=>sum+x.total,0)]]){const c=node('div','','card');c.append(node('div',count,'metric'),node('div',name));cards.append(c)}section.append(cards,p('O painel consulta dados existentes e não altera o funcionamento das páginas públicas.'));return;}
+if(tab==='overview'){section.append(node('h2','Resumo da Rádio'));const cards=node('div','','cards');for(const [name,count] of [['Candidaturas Open Stage',data.stage.length],['Pedidos de músicas (últimos até 1000)',data.requests.length],['Votos Top 5 (edições carregadas)',data.top5.reduce((sum,x)=>sum+x.total,0)],['Comentários por aprovar',data.pendingComments??0],['Mensagens novas',data.newContacts??0]]){const c=node('div','','card');c.append(node('div',count,'metric'),node('div',name));cards.append(c)}section.append(cards,p('O painel consulta dados existentes e não altera o funcionamento das páginas públicas.'));return;}
+if(tab==='comments'||tab==='contacts'){renderInbox(section,tab);return;}
 if(tab==='stage'){section.append(node('h2','Open Stage — Novos Talentos'));const a=node('a','Abrir painel de avaliação','cardlink');a.href='open-stage-admin.html';const archive=node('a','📚 Arquivo de Artistas e Músicas','cardlink');archive.href='open-stage-archive.html';archive.style.marginLeft='10px';section.append(a,archive,p(data.stage.length+' candidatura(s) guardada(s).'));for(const x of data.stage)line(section,detail('Artista',x.artist_name),document.createTextNode(' · '),detail('Música',x.music_title),document.createTextNode(' · '),detail('Estado',x.status));return;}
 if(tab==='requests'){section.append(node('h2','Discos Pedidos'));const filters=node('div','','filters');const search=node('input');search.placeholder='Pesquisar ouvinte, artista, música, cidade...';search.value=query;search.oninput=()=>{query=search.value;render()};const select=node('select');const dates=[...new Set(data.requests.map(x=>x.target_sunday))].sort().reverse();for(const d of ['Todas as datas',...dates]){const op=node('option',d);op.value=d==='Todas as datas'?'':d;select.append(op)}select.value=sunday;select.onchange=()=>{sunday=select.value;render()};filters.append(search,select);section.append(filters);const q=query.toLocaleLowerCase();const matching=data.requests.filter(x=>(!sunday||x.target_sunday===sunday)&&[x.listener_name,x.artist,x.song,x.city,x.country,x.dedication].some(v=>(v||'').toLocaleLowerCase().includes(q)));const datesToCount=sunday?[sunday]:dates;
 for(const day of datesToCount){
