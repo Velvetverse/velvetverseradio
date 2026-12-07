@@ -5019,5 +5019,11 @@ else if(e.data.type==='vv-news-focus'){
 }
 });
 document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
-})();</script></body>
+})();</script><script id="vv-news-direct-entry">
+(function(){
+ if(new URLSearchParams(location.search).get('section')!=='noticias')return;
+ const link=document.querySelector('.main-nav a[onclick*="showSection(\'noticias\'"]');
+ if(typeof showSection==='function')showSection('noticias',link);
+})();
+</script></body>
 </html>
