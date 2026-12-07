@@ -2889,15 +2889,15 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 
         <p><span class="vv-i18n" data-pt="Para assuntos relacionados com música, rádio, colaborações ou informações gerais, entra em contacto com a VelvetVerse Radio." data-en="For music, radio, collaborations or general enquiries, get in touch with VelvetVerse Radio.">Para assuntos relacionados com música, rádio, colaborações ou informações gerais, entra em contacto com a VelvetVerse Radio.</span></p>
 
-        <form class="contact-form" action="https://formsubmit.co/velvetverseradio@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New Message from VelvetVerse Radio">
-          <input type="hidden" name="_captcha" value="false">
+        <form class="contact-form" id="vv-contact-form" method="POST">
 
-          <input type="text" name="name" placeholder="O teu nome" data-placeholder-pt="O teu nome" data-placeholder-en="Your Name" required>
-          <input type="email" name="email" placeholder="O teu email" data-placeholder-pt="O teu email" data-placeholder-en="Your Email" required>
-          <textarea name="message" placeholder="A tua mensagem" data-placeholder-pt="A tua mensagem" data-placeholder-en="Your Message" required></textarea>
+          <input type="text" name="name" maxlength="150" placeholder="O teu nome" data-placeholder-pt="O teu nome" data-placeholder-en="Your Name" required>
+          <input type="email" name="email" maxlength="254" placeholder="O teu email" data-placeholder-pt="O teu email" data-placeholder-en="Your Email" required>
+          <textarea name="message" maxlength="5000" placeholder="A tua mensagem" data-placeholder-pt="A tua mensagem" data-placeholder-en="Your Message" required></textarea>
 
           <button type="submit"><span class="vv-i18n" data-pt="Enviar mensagem" data-en="Send Message">Enviar mensagem</span></button>
+        <p id="vv-contact-result" class="comment-note" role="status" aria-live="polite"></p>
+          <p style="font-size:12px;color:#c9bfd6"><span class="vv-i18n" data-pt="A tua mensagem e os teus dados de contacto serão tratados de forma privada para responder ao teu pedido." data-en="Your message and contact details will be handled privately to respond to your enquiry.">A tua mensagem e os teus dados de contacto serão tratados de forma privada para responder ao teu pedido.</span> <a href="privacy.html" style="color:#d8a6ff"><span class="vv-i18n" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</span></a></p>
         </form>
 
         <div style="margin-top:26px;padding-top:19px;border-top:1px solid rgba(168,85,247,.35)">
@@ -4094,6 +4094,29 @@ function closeLightbox(){
  const COMMENTS_SUPABASE_URL = 'https://bxndpplrxplszhaxules.supabase.co';
 const COMMENTS_SUPABASE_KEY = 'sb_publishable_5yb8Ij6FevaAk9r3IOrmYQ_BYs_5Aou';
 
+(function(){
+ const form=document.getElementById('vv-contact-form');
+ const result=document.getElementById('vv-contact-result');
+ const button=form.querySelector('button[type="submit"]');
+ const t=(pt,en)=>window.vvCurrentSiteLang==='en'?en:pt;
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(button.disabled)return;
+  const data=new FormData(form);
+  const payload={name:String(data.get('name')||'').trim(),email:String(data.get('email')||'').trim(),message:String(data.get('message')||'').trim()};
+  if(!payload.name||!payload.email||!payload.message){result.textContent=t('Preenche todos os campos.','Please complete all fields.');return;}
+  button.disabled=true;
+  result.textContent=t('A enviar mensagem...','Sending message...');
+  try{
+   const response=await fetch(COMMENTS_SUPABASE_URL+'/rest/v1/contact_messages',{method:'POST',headers:{apikey:COMMENTS_SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
+   if(!response.ok)throw new Error('Contact submission failed');
+   form.reset();
+   result.textContent=t('Obrigado! A tua mensagem foi enviada com sucesso.','Thank you! Your message has been sent successfully.');
+  }catch(error){
+   result.textContent=t('Não foi possível enviar a mensagem. Tenta novamente ou contacta-nos por email.','Your message could not be sent. Please try again or contact us by email.');
+  }finally{button.disabled=false;}
+ });
+})();
 const commentsForm = document.getElementById('comments-form');
 const commentFormMessage = document.getElementById('comment-form-message');
 
