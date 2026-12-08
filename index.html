@@ -3212,6 +3212,11 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
   });
 
   document.getElementById(id).classList.add('active');
+  // Keep the current section in the URL so Back from standalone pages restores it.
+  const sectionUrl = new URL(window.location.href);
+  if (id === 'home') sectionUrl.searchParams.delete('section');
+  else sectionUrl.searchParams.set('section', id);
+  if (sectionUrl.href !== window.location.href) history.replaceState(history.state, '', sectionUrl.href);
   // Sempre que se entra em Notícias pelo menu, abrir a página inicial.
   // Não recriar o iframe: mantém o player e evita recarregamentos.
   if (id === 'noticias') {
@@ -5022,7 +5027,7 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
 })();</script><script id="vv-news-direct-entry">
 (function(){
  const section=new URLSearchParams(location.search).get('section');
- if(!['noticias','magazine'].includes(section))return;
+ if(!section || !document.getElementById(section)?.classList.contains('section'))return;
  const link=Array.from(document.querySelectorAll('.main-nav a[onclick]')).find(a=>a.getAttribute('onclick').includes("showSection('"+section+"'"));
  if(typeof showSection==='function')showSection(section,link);
 })();
