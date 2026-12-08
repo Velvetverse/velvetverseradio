@@ -5021,9 +5021,10 @@ else if(e.data.type==='vv-news-focus'){
 document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
 })();</script><script id="vv-news-direct-entry">
 (function(){
- if(new URLSearchParams(location.search).get('section')!=='noticias')return;
- const link=document.querySelector('.main-nav a[onclick*="showSection(\'noticias\'"]');
- if(typeof showSection==='function')showSection('noticias',link);
+ const section=new URLSearchParams(location.search).get('section');
+ if(!['noticias','magazine'].includes(section))return;
+ const link=Array.from(document.querySelectorAll('.main-nav a[onclick]')).find(a=>a.getAttribute('onclick').includes("showSection('"+section+"'"));
+ if(typeof showSection==='function')showSection(section,link);
 })();
 </script><script defer src="vv-stream-status.js"></script></body>
 </html>
