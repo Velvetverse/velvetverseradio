@@ -5031,5 +5031,26 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
  const link=Array.from(document.querySelectorAll('.main-nav a[onclick]')).find(a=>a.getAttribute('onclick').includes("showSection('"+section+"'"));
  if(typeof showSection==='function')showSection(section,link);
 })();
-</script><script defer src="vv-stream-status.js"></script></body>
+</script><script defer src="vv-stream-status.js"></script><script id="vv-legal-return-scroll">
+(function(){
+ const key='vv-return-from-legal';
+ document.addEventListener('click',function(e){
+  const a=e.target.closest?.('a[href]');
+  if(!a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (a.target && a.target!=='_self'))return;
+  const url=new URL(a.href,location.href);
+  if(url.origin===location.origin && /^\/(?:terms|privacy)(?:-(?:pt|fr|es))?\.html$/.test(url.pathname)){
+   try{sessionStorage.setItem(key,location.pathname+location.search);}catch(_){}
+  }
+ });
+ window.addEventListener('pageshow',function(e){
+  let pending;
+  try{pending=sessionStorage.getItem(key);sessionStorage.removeItem(key);}catch(_){return;}
+  const nav=performance.getEntriesByType('navigation')[0];
+  if(pending!==location.pathname+location.search || !(e.persisted || nav?.type==='back_forward'))return;
+  const top=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+  requestAnimationFrame(()=>requestAnimationFrame(top));
+  setTimeout(top,100);
+ });
+})();
+</script></body>
 </html>
