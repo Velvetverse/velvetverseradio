@@ -1,7 +1,7 @@
 {
   "source": "Shazam Global Latin Chart",
-  "chart_date": "2026-12-01",
-  "week": "2026-12-01",
+  "chart_date": "2026-12-08",
+  "week": "2026-12-08",
   "verified": true,
   "source_url": "https://www.shazam.com/charts/genre/world/latin",
   "songs": [
@@ -19,15 +19,15 @@
     },
     {
       "rank": 3,
-      "title": "Olimpo",
-      "artist": "Neton Vega & Fuerza Regida",
-      "id": "6825004153"
-    },
-    {
-      "rank": 4,
       "title": "Se Me Nota (Agárrame) [Prod By B - One]",
       "artist": "Chimbala & Omega",
       "id": "1564402493"
+    },
+    {
+      "rank": 4,
+      "title": "Olimpo",
+      "artist": "Neton Vega & Fuerza Regida",
+      "id": "6825004153"
     },
     {
       "rank": 5,
