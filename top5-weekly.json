@@ -1,7 +1,7 @@
 {
   "source": "Shazam Global Latin Chart",
-  "chart_date": "2026-12-11",
-  "week": "2026-12-11",
+  "chart_date": "2026-12-12",
+  "week": "2026-12-12",
   "verified": true,
   "source_url": "https://www.shazam.com/charts/genre/world/latin",
   "songs": [
@@ -31,9 +31,9 @@
     },
     {
       "rank": 5,
-      "title": "NON MI INNAMORERÓ (Brazilian Remix)",
-      "artist": "Pucho, Gordinho Bolado, Mia & Cristy",
-      "id": "6804794133"
+      "title": "Me Quedo",
+      "artist": "Daddy Yankee",
+      "id": "1785999935"
     }
   ]
 }
