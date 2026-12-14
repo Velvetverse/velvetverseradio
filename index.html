@@ -5308,7 +5308,7 @@ function load(){
  loading=new Promise((resolve,reject)=>{
  const timer=setTimeout(()=>reject(Error('SDK timeout')),15000);
  window.OneSignalDeferred=window.OneSignalDeferred||[];
- window.OneSignalDeferred.push(async function(os){try{await os.init({appId:'843d3347-6aa7-465e-bf22-3abcfb02fe5a',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},autoResubscribe:false});sdk=os;os.User.PushSubscription.addEventListener('change',syncPush);clearTimeout(timer);resolve(os);}catch(e){clearTimeout(timer);reject(e)}});
+ window.OneSignalDeferred.push(async function(os){try{await os.init({appId:'843d3347-6aa7-465e-bf22-3abcfb02fe5a',autoResubscribe:false});sdk=os;os.User.PushSubscription.addEventListener('change',syncPush);clearTimeout(timer);resolve(os);}catch(e){clearTimeout(timer);reject(e)}});
  const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';script.async=true;script.onerror=()=>{clearTimeout(timer);reject(Error('SDK load'))};document.head.append(script);
  });return loading;
 }
