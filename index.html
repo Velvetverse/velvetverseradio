@@ -2443,7 +2443,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     </nav>
 
     
-    <div class="vv-mobile-controls"><div class="vv-mobile-language" role="group" aria-label="Idioma"><button type="button" data-vv-lang="pt" aria-pressed="true">PT</button><button type="button" data-vv-lang="en" aria-pressed="false">EN</button></div><button class="vv-mobile-menu-toggle" id="vvMobileMenuToggle" type="button" aria-label="Abrir menu" aria-controls="vvMobileNav" aria-expanded="false">☰</button></div>
+    <div class="vv-mobile-controls"><button type="button" class="vv-push-bell" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="vv-mobile-language" role="group" aria-label="Idioma"><button type="button" data-vv-lang="pt" aria-pressed="true">PT</button><button type="button" data-vv-lang="en" aria-pressed="false">EN</button></div><button class="vv-mobile-menu-toggle" id="vvMobileMenuToggle" type="button" aria-label="Abrir menu" aria-controls="vvMobileNav" aria-expanded="false">☰</button></div>
     <div class="header-actions">
       <a href="#" onclick="window.open('player.html','VelvetVersePlayer','width=784,height=508,resizable=yes,scrollbars=no,menubar=no,toolbar=no,location=no,status=no'); return false;" class="btn listen-btn"><span class="vv-i18n" data-pt="◉ OUVIR EM DIRETO" data-en="◉ LISTEN LIVE">◉ OUVIR EM DIRETO</span></a>
       <a href="https://velvetverseband.com" target="_blank" rel="noopener noreferrer" class="btn discover-btn"><span class="vv-i18n" data-pt="Conhecer VelvetVerse" data-en="Discover VelvetVerse">Conhecer VelvetVerse</span></a>
@@ -2478,7 +2478,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <div class="app-access-row">
       <div class="tagline"><span class="vv-i18n" data-pt="A MÚSICA NÃO PARA" data-en="MUSIC NEVER STOPS">A MÚSICA NÃO PARA</span></div>
       <div id="vvChristmasFlight" class="vv-christmas-flight"><iframe src="velvetverse-christmas-paisagem.html?embed=1" title="Feliz Natal e Próspero Ano Novo — Merry Christmas and Happy New Year" scrolling="no" tabindex="-1"></iframe></div>
-      <div class="vv-app-lang-actions"><a class="app-access-link" href="#app-install" onclick="showSection('app-install'); return false;" aria-label="Instalar app VelvetVerse Radio no Android ou iPhone">📱 App Android / iPhone</a><div class="vv-lang-desktop" role="group" aria-label="Idioma / Language"><button type="button" data-vv-lang="pt" aria-pressed="true">PT</button><button type="button" data-vv-lang="en" aria-pressed="false">EN</button></div></div>
+      <div class="vv-app-lang-actions"><button type="button" class="vv-push-bell" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><a class="app-access-link" href="#app-install" onclick="showSection('app-install'); return false;" aria-label="Instalar app VelvetVerse Radio no Android ou iPhone">📱 App Android / iPhone</a><div class="vv-lang-desktop" role="group" aria-label="Idioma / Language"><button type="button" data-vv-lang="pt" aria-pressed="true">PT</button><button type="button" data-vv-lang="en" aria-pressed="false">EN</button></div></div>
     </div>
 
     <section class="hero-grid">
@@ -5280,5 +5280,41 @@ language();
 </script>
 
 
+
+<style id="vv-push-style">
+.vv-push-bell{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;border:1px solid #9753ca;border-radius:10px;background:#21102f;color:#e5c0ff;cursor:pointer}.vv-push-bell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.vv-push-bell[data-on="true"]{color:#78e2a9;border-color:#78e2a9}.vv-push-bell:focus-visible,#vvPushDialog button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#vvPushDialog{position:fixed;inset:0;margin:auto;width:min(390px,92vw);max-height:85dvh;padding:20px;border:1px solid #a855f7;border-radius:17px;background:#190c2a;color:#f7efff;font:15px/1.5 system-ui,sans-serif;box-shadow:0 14px 60px #000b}#vvPushDialog::backdrop{background:#0009}#vvPushDialog h2{font-size:20px;margin:0 0 10px}#vvPushDialog p{margin:10px 0}#vvPushDialog a{color:#dda8ff}#vvPushDialog button{font:inherit;cursor:pointer;border:1px solid #a855f7;border-radius:9px;padding:8px 12px;background:#54257a;color:#fff}#vvPushDialog .vv-push-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}#vvPushDialog button:disabled{opacity:.55;cursor:default}@media(max-width:700px){.vv-push-bell{width:32px;height:32px}#home .vv-push-bell{display:none!important}}
+</style>
+<dialog id="vvPushDialog" aria-labelledby="vvPushTitle"><h2 id="vvPushTitle"></h2><p id="vvPushIntro"></p><p id="vvPushStatus" role="status"></p><a id="vvPushPrivacy" href="privacy-pt.html" target="_blank" rel="noopener noreferrer"></a><div class="vv-push-actions"><button id="vvPushToggle" type="button" disabled></button><button id="vvPushClose" type="button"></button></div></dialog>
+<script id="vv-push-script">
+(function(){
+const $=id=>document.getElementById(id),dlg=$('vvPushDialog'),toggle=$('vvPushToggle'),bells=[...document.querySelectorAll('.vv-push-bell')],en=()=>window.vvCurrentSiteLang==='en',tr=(p,e)=>en()?e:p;
+let sdk=null,loading=null,busy=false,error='',opener=null;
+function supported(){return 'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window}
+function opted(){return !!sdk?.User?.PushSubscription?.optedIn}
+function paint(){
+ const on=opted(),blocked=window.Notification?.permission==='denied',ok=sdk&&sdk.Notifications.isPushSupported();
+ $('vvPushTitle').textContent=tr('Notificações da rádio','Radio notifications');
+ $('vvPushIntro').textContent=tr('Recebe avisos sobre entrevistas, estreias e emissões especiais. A subscrição é opcional.','Receive alerts about interviews, premieres and special broadcasts. Subscription is optional.');
+ $('vvPushPrivacy').textContent=tr('Política de privacidade','Privacy policy');$('vvPushPrivacy').href=en()?'privacy.html':'privacy-pt.html';$('vvPushClose').textContent=tr('Fechar','Close');
+ $('vvPushStatus').textContent=error||(!supported()||sdk&&!ok?tr('Este navegador não suporta notificações web. No iPhone, utiliza a aplicação web no ecrã principal.','This browser does not support web push. On iPhone, use the home-screen web app.'):blocked?tr('As notificações estão bloqueadas nas definições do navegador.','Notifications are blocked in your browser settings.'):busy||!sdk?tr('A preparar notificações…','Preparing notifications…'):on?tr('Notificações activas.','Notifications enabled.'):tr('Notificações desactivadas.','Notifications disabled.'));
+ toggle.textContent=on?tr('Desactivar','Disable'):tr('Activar','Enable');toggle.disabled=busy||!ok||blocked;
+ bells.forEach(b=>{b.dataset.on=String(on);b.title=tr('Notificações','Notifications');b.setAttribute('aria-label',b.title)});
+}
+function load(){
+ if(loading)return loading;
+ loading=new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(Error('SDK timeout')),15000);
+ window.OneSignalDeferred=window.OneSignalDeferred||[];
+ window.OneSignalDeferred.push(async function(os){try{await os.init({appId:'843d3347-6aa7-465e-bf22-3abcfb02fe5a',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},autoResubscribe:false});sdk=os;os.User.PushSubscription.addEventListener('change',paint);clearTimeout(timer);resolve(os);}catch(e){clearTimeout(timer);reject(e)}});
+ const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';script.async=true;script.onerror=()=>{clearTimeout(timer);reject(Error('SDK load'))};document.head.append(script);
+ });return loading;
+}
+bells.forEach(b=>b.addEventListener('click',async()=>{opener=b;error='';dlg.showModal();paint();if(!supported())return;try{await load()}catch(e){error=tr('Não foi possível ligar ao serviço de notificações. Recarrega a página e tenta novamente.','Could not connect to the notification service. Reload and try again.')}paint()}));
+toggle.addEventListener('click',async()=>{if(!sdk||busy)return;busy=true;error='';paint();try{if(opted()){await sdk.User.PushSubscription.optOut();try{localStorage.removeItem('vv_push_enabled')}catch(e){}}else{await sdk.User.PushSubscription.optIn();if(opted())try{localStorage.setItem('vv_push_enabled','1')}catch(e){}}}catch(e){error=tr('Não foi possível alterar a subscrição.','Could not change the subscription.')}finally{busy=false;paint()}});
+$('vvPushClose').onclick=()=>dlg.close();dlg.addEventListener('close',()=>opener?.focus());document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(paint,0)));paint();
+try{if(localStorage.getItem('vv_push_enabled')==='1'&&supported())load().then(paint).catch(()=>{})}catch(e){}
+})();
+</script>
 </body>
 </html>
