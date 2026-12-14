@@ -2363,6 +2363,35 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 .recent-panel.vv-notice-active #vvFavoritesToggle,.recent-panel.vv-notice-active #vvFavoritesList{display:none!important}
 @media(max-width:700px){.vv-live-title-row{justify-content:center}.vv-social-control{min-width:32px;min-height:32px}}
 </style>
+<style id="vv-night-mode-css">
+#vvNightOpen{align-self:center}
+#vvNightDialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;padding:0;overflow:auto;background:#08070c;color:#c0b1cd;font:inherit;color-scheme:dark}
+#vvNightDialog::backdrop{background:#08070c}
+#vvNightDialog[open]{display:flex;flex-direction:column}
+.vv-night-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(18px,5vw,65px);color:#93829f;letter-spacing:.13em;font-size:12px;font-weight:700}
+.vv-night-content{margin:auto;width:min(100%,540px);padding:12px 24px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+#vvNightClock{font-size:clamp(48px,8vh,82px);line-height:1.05;font-weight:300;color:#aa9ab7;font-variant-numeric:tabular-nums}
+#vvNightDate{font-size:12px;color:#9687a3;letter-spacing:.09em}
+#vvNightArtwork{width:clamp(120px,25vh,220px);aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #30253d;margin:10px 0;filter:brightness(.72)}
+#vvNightSong{font-size:clamp(20px,3vw,30px);font-weight:700;overflow-wrap:anywhere;max-width:100%;margin:0;color:#c0b1cd}
+#vvNightArtist{color:#9687a3;font-size:15px;overflow-wrap:anywhere;max-width:100%;margin:0}
+.vv-night-controls{display:flex;justify-content:center;align-items:center;gap:24px;margin:8px 0}
+.vv-night-control{display:inline-flex;justify-content:center;align-items:center;gap:6px;color:#ab94bf;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px;cursor:pointer;font:inherit}
+.vv-night-control:hover,.vv-night-control:focus-visible{border-color:#806496;background:#251b30}
+.vv-night-control svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#vvNightPlay{width:68px;height:68px;border:1px solid #79638e;border-radius:50%;font-size:28px;background:#1b1425}
+#vvNightFavorite[aria-pressed=true]{color:#dd659d}#vvNightFavorite[aria-pressed=true] svg{fill:currentColor}
+.vv-night-control:disabled{opacity:.35;cursor:default}
+.vv-night-volume{display:flex;align-items:center;gap:12px;width:min(100%,230px);color:#9687a3}
+#vvNightVolume{width:100%;accent-color:#8e72a5}
+#vvNightTimer{font-size:14px;color:#b6a1c9;margin-top:6px;font-variant-numeric:tabular-nums}
+.vv-night-timers{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vv-night-timers button{padding:9px 13px;border:1px solid #493754;border-radius:8px;background:#160f20;color:#b8a4c8;font:inherit;font-size:13px;cursor:pointer}
+.vv-night-timers button:hover,.vv-night-timers button:focus-visible,.vv-night-timers button[aria-pressed=true]{background:#33243f;border-color:#8e72a5}
+#vvNightNotice{min-height:18px;color:#b5a1c6;font-size:12px}
+.vv-night-footer{text-align:center;color:#81718d;letter-spacing:.2em;font-size:11px;padding:16px}
+@media(max-height:650px){.vv-night-content{gap:7px;padding-top:0}#vvNightArtwork{width:115px;margin:3px 0}.vv-night-top,.vv-night-footer{padding-top:10px;padding-bottom:10px}.vv-night-controls{margin:2px 0}}
+</style>
 </head>
 
 <body>
@@ -2485,7 +2514,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
         <svg width="44" height="33" viewBox="0 0 48 36" aria-hidden="true"><path d="M21 5 A13 13 0 1 0 32 25 A12 12 0 0 1 21 5Z" fill="currentColor"/><g fill="currentColor" font-weight="bold"><text x="28" y="9" font-size="10">Z</text><text x="36" y="16" font-size="8">z</text><text x="42" y="23" font-size="6">z</text></g></svg>
         <span id="vvSleepLabel">Sleep Timer</span>
       </button>
-      <button type="button" id="vvShareRadio" class="vv-social-control" aria-expanded="false" aria-controls="vvShareMenu" aria-label="Partilhar a rádio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button><div id="vvShareMenu" hidden><strong id="vvShareHeading">Partilhar a rádio</strong><a id="vvShareWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="vvShareFacebook" target="_blank" rel="noopener noreferrer">Facebook</a><a id="vvShareInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a id="vvShareX" target="_blank" rel="noopener noreferrer">X</a><a id="vvShareEmail">E-mail</a><button type="button" id="vvShareCopy">Copiar endereço</button></div><div id="vvSleepMenu" class="vv-sleep-menu" hidden>
+      <button type="button" id="vvShareRadio" class="vv-social-control" aria-expanded="false" aria-controls="vvShareMenu" aria-label="Partilhar a rádio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button><button type="button" class="vv-social-control" id="vvNightOpen" aria-label="Modo nocturno / Night Mode" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M8 11h8"/></svg></button><div id="vvShareMenu" hidden><strong id="vvShareHeading">Partilhar a rádio</strong><a id="vvShareWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="vvShareFacebook" target="_blank" rel="noopener noreferrer">Facebook</a><a id="vvShareInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a id="vvShareX" target="_blank" rel="noopener noreferrer">X</a><a id="vvShareEmail">E-mail</a><button type="button" id="vvShareCopy">Copiar endereço</button></div><div id="vvSleepMenu" class="vv-sleep-menu" hidden>
         <strong id="vvSleepHeading">Sleep Timer</strong>
         <div class="vv-sleep-options"><button type="button" data-sleep-min="15">15 min</button><button type="button" data-sleep-min="30">30 min</button><button type="button" data-sleep-min="60">60 min</button></div>
         <button type="button" id="vvSleepCancel">Cancelar</button>
@@ -5170,6 +5199,37 @@ document.addEventListener('click',e=>{if(!shareMenu.contains(e.target)&&!shareBt
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shareMenu.hidden){close();shareBtn.focus();}});
 document.getElementById('vvSleepButton').addEventListener('click',close);
 window.addEventListener('storage',e=>{if(e.key===key){try{const a=JSON.parse(e.newValue||'[]');if(Array.isArray(a))favorites=a.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.artist==='string').slice(0,500);}catch(e){}render();}});
+language();
+})();
+</script>
+<dialog id="vvNightDialog" aria-label="Night Mode / Modo nocturno">
+<div class="vv-night-top"><span>VELVETVERSE RADIO</span><button type="button" id="vvNightClose" class="vv-night-control" aria-label="Sair do modo nocturno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6m10-10h-6V4M10 14l-6 6m10-10 6-6"/></svg></button></div>
+<div class="vv-night-content">
+<div id="vvNightClock">--:--</div><div id="vvNightDate"></div>
+<img id="vvNightArtwork" src="logo.png.webp" alt="">
+<h2 id="vvNightSong">VelvetVerse Radio</h2><p id="vvNightArtist"></p>
+<div class="vv-night-controls"><button type="button" id="vvNightPlay" class="vv-night-control" aria-label="Play">▶</button><button type="button" id="vvNightFavorite" class="vv-night-control" aria-label="Guardar nos favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
+<div class="vv-night-volume"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3m13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><input id="vvNightVolume" type="range" min="0" max="100" value="70" aria-label="Volume"></div>
+<div id="vvNightTimer">Sleep Timer</div><div class="vv-night-timers"><button type="button" data-night-min="0">Off</button><button type="button" data-night-min="15">15 min</button><button type="button" data-night-min="30">30 min</button><button type="button" data-night-min="60">60 min</button></div><div id="vvNightNotice" role="status"></div>
+</div><div class="vv-night-footer">MUSIC NEVER STOPS</div>
+</dialog>
+<script id="vv-night-mode-script">
+(function(){
+const $=id=>document.getElementById(id),dialog=$('vvNightDialog'),open=$('vvNightOpen'),close=$('vvNightClose'),audio=$('liveRadio'),favorite=$('vvLiveFavorite'),volume=$('liveVolume'),play=$('livePlay'),nightVolume=$('vvNightVolume');
+if(!dialog||!open||!audio||!favorite||!volume||!play)return;
+const en=()=>window.vvCurrentSiteLang==='en'||document.body.classList.contains('vv-site-en'),tr=(pt,e)=>en()?e:pt;
+let tick=null,noticeTimer=null,oldOverflow='';
+function language(){open.title=tr('Modo nocturno','Night Mode');open.setAttribute('aria-label',open.title);close.title=tr('Voltar ao site','Return to website');close.setAttribute('aria-label',close.title);dialog.setAttribute('aria-label',open.title);}
+function sync(){if(!dialog.open)return;const now=new Date(),locale=en()?'en-CA':'pt-PT';$('vvNightClock').textContent=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);$('vvNightDate').textContent=new Intl.DateTimeFormat(locale,{weekday:'long',day:'numeric',month:'long'}).format(now).toUpperCase();const src=$('liveArtwork').src;if($('vvNightArtwork').src!==src)$('vvNightArtwork').src=src;$('vvNightSong').textContent=$('liveSong').textContent.trim();$('vvNightArtist').textContent=$('liveArtist').textContent.trim();$('vvNightPlay').textContent=play.textContent.trim();$('vvNightPlay').setAttribute('aria-label',audio.paused?tr('Reproduzir','Play'):tr('Pausar','Pause'));$('vvNightFavorite').disabled=favorite.disabled;$('vvNightFavorite').setAttribute('aria-pressed',favorite.getAttribute('aria-pressed')||'false');$('vvNightFavorite').setAttribute('aria-label',favorite.getAttribute('aria-label')||'');if(document.activeElement!==nightVolume)nightVolume.value=String(Math.round(audio.volume*100));const active=$('vvSleepButton').dataset.active==='true';$('vvNightTimer').textContent=tr('Temporizador de sono','Sleep Timer')+(active?' · '+$('vvSleepLabel').textContent:'');dialog.querySelector('[data-night-min="0"]').textContent=tr('Desligado','Off');dialog.querySelector('[data-night-min="0"]').setAttribute('aria-pressed',String(!active));if(!active)dialog.querySelectorAll('[data-night-min]:not([data-night-min="0"])').forEach(b=>b.setAttribute('aria-pressed','false'));}
+function notify(msg){clearTimeout(noticeTimer);$('vvNightNotice').textContent=msg;noticeTimer=setTimeout(()=>$('vvNightNotice').textContent='',6000);}
+open.addEventListener('click',()=>{if(dialog.open)return;language();oldOverflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';sync();tick=setInterval(sync,250);close.focus();});
+close.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{clearInterval(tick);tick=null;document.body.style.overflow=oldOverflow;open.focus();});
+$('vvNightPlay').addEventListener('click',()=>{play.click();sync();});
+$('vvNightFavorite').addEventListener('click',()=>{favorite.click();sync();});
+nightVolume.addEventListener('input',()=>{volume.value=nightVolume.value;volume.dispatchEvent(new Event('input',{bubbles:true}));});
+dialog.querySelectorAll('[data-night-min]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.nightMin;if(n==='0'){$('vvSleepCancel').click();notify(tr('Temporizador cancelado.','Sleep timer cancelled.'));}else{document.querySelector('#vvSleepMenu [data-sleep-min="'+n+'"]').click();notify(tr('A rádio vai desligar em '+n+' minutos.','Radio will stop in '+n+' minutes.'));}dialog.querySelectorAll('[data-night-min]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.focus();sync();}));
+document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(language,0)));
 language();
 })();
 </script>
