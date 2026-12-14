@@ -5340,6 +5340,35 @@ case 'listen':a=t('Para ouvir a rádio, utiliza o botão Play do player principa
 case 'hello':a=t('Olá! Como posso ajudar? Escolhe uma opção ou escreve a tua pergunta.','Hello! How can I help? Choose an option or type a question.');break;
 default:a=t('Ainda não tenho uma resposta para essa pergunta. Experimenta uma das opções abaixo ou contacta a nossa equipa.','I do not have an answer to that question yet. Try one of the options below or contact our team.');links=[[t('Contactos','Contact'),'contact']];
 }message(a,false,links);}
+
+let scheduleCache=null;
+async function officialPrograms(){
+ if(scheduleCache)return scheduleCache;
+ const res=await fetch('schedule-oficial-embed.html',{cache:'no-cache'});
+ if(!res.ok)throw Error('schedule');
+ const html=await res.text(), match=html.match(/const PROGRAMS\s*=\s*(\[[^\r\n]*\]);/);
+ if(!match)throw Error('schedule format');
+ scheduleCache=JSON.parse(match[1]);return scheduleCache;
+}
+async function namedSchedule(question){
+ const canonical=name=>norm(name).replace(/\be\b/g,' ').replace(/\s+/g,' ').trim();
+ const q=canonical(question);
+ if(!/\b(hora|horas|horario|horarios|quando|when|time|schedule|start|starts|passa|comeca|dias|day|days)\b/.test(q))return false;
+ let programs;
+ try{programs=await officialPrograms();}catch(e){answer('schedule');return true;}
+ const entries=programs.flatMap(p=>[p,...(p.segments||[])]);
+ const names=entries.flatMap(p=>[{p,name:canonical(p.name)},...(p.name.includes(' / ')?p.name.split(' / ').map(n=>({p,name:canonical(n)})):[]),...(p.name.includes('Fado!')?[{p,name:'fado'}]:[])]);
+ const found=names.filter(x=>x.name&&(' '+q+' ').includes(' '+x.name+' ')).sort((a,b)=>b.name.length-a.name.length)[0];
+ if(!found){answer('schedule');return true;}
+ const p=found.p,days=t(['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
+ let when=p.days&&p.days.length<7?p.days.map(d=>days[d]).join(', '):t('Todos os dias','Every day');
+ let hours=p.start+'–'+p.end;
+ if(p.name==='Rock Sem Limites'){when=t('Domingo a sexta-feira','Sunday to Friday');hours+='; '+t('sábado','Saturday')+' 20:00–21:00';}
+ let response=p.name+' — '+when+', '+hours+' ('+t('hora de Toronto','Toronto time')+'). '+t('Com ','With ')+p.host+'.';
+ if(p.detail&&/indicativo/i.test(p.detail))response+=' '+t('Hora de fim indicativa.','End time is approximate.');
+ if(p.detail&&/alternam/i.test(p.detail))response+=' '+t('As rubricas alternam.','The segments alternate.');
+ message(response,false,[[t('Ver programação completa','View full schedule'),'schedule']]);return true;
+}
 function classify(v){const q=norm(v);
 if(/\b(submit|submission|enviar|submeter|candidat|mp3|wav|divulgar|send music)\b/.test(q))return 'submit';
 if(/\b(pedir|pedido|pedidos|request|dedicatoria)\b/.test(q))return 'requests';
@@ -5357,7 +5386,7 @@ function language(){ $('vvAssistantStatus').textContent=t('Guia da tua rádio','
 function minimize(){panel.hidden=true;open.hidden=false;open.setAttribute('aria-expanded','false');open.focus();}
 open.onclick=()=>{language();open.hidden=true;panel.hidden=false;open.setAttribute('aria-expanded','true');if(!log.children.length)answer('hello');close.focus();};
 close.onclick=minimize;panel.addEventListener('keydown',e=>{if(e.key==='Escape')minimize();});
-$('vvAssistantForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;message(q,true);input.value='';answer(classify(q));});
+$('vvAssistantForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;message(q,true);input.value='';namedSchedule(q).then(found=>{if(!found)answer(classify(q));}).catch(()=>answer('schedule'));});
 document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{language();log.replaceChildren();if(!panel.hidden)answer('hello');},0)));
 language();
 })();
