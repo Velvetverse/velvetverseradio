@@ -5236,5 +5236,46 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
 language();
 })();
 </script>
+
+<script id="vv-media-session-script">
+(function(){
+  if(!('mediaSession' in navigator)||typeof MediaMetadata!=='function')return;
+  const session=navigator.mediaSession;
+  const audio=document.getElementById('liveRadio'),play=document.getElementById('livePlay'),song=document.getElementById('liveSong'),artist=document.getElementById('liveArtist'),art=document.getElementById('liveArtwork');
+  if(!audio||!play||!song||!artist||!art)return;
+  let last='',active=false;
+  function refresh(){
+    if(!active||audio.paused)return;
+    const title=song.textContent.trim()||'VelvetVerse Radio';
+    const performer=artist.textContent.trim()||'VelvetVerse Radio';
+    const cover=art.src;
+    const key=JSON.stringify([title,performer,cover]);
+    if(key===last)return;
+    try{
+      session.metadata=new MediaMetadata({title:title,artist:performer,album:'VelvetVerse Radio • LIVE',artwork:[{src:cover}]});
+      last=key;
+    }catch(e){}
+  }
+  function state(value){try{session.playbackState=value;}catch(e){}}
+  function handler(name,fn){try{session.setActionHandler(name,fn);}catch(e){}}
+  function stop(){if(typeof window.vvStopRadio==='function')window.vvStopRadio();else audio.pause();}
+  handler('play',function(){
+    if(typeof vvWantsRadio!=='undefined'&&vvWantsRadio)return;
+    if(audio.paused)play.click();
+  });
+  handler('pause',stop);
+  handler('stop',stop);
+  ['seekbackward','seekforward','seekto','previoustrack','nexttrack'].forEach(name=>handler(name,null));
+  audio.addEventListener('playing',function(){active=true;last='';refresh();state('playing');});
+  audio.addEventListener('pause',function(){if(active)state('paused');});
+  audio.addEventListener('ended',function(){if(active)state('paused');});
+  const observer=new MutationObserver(refresh);
+  observer.observe(song,{childList:true,characterData:true,subtree:true});
+  observer.observe(artist,{childList:true,characterData:true,subtree:true});
+  observer.observe(art,{attributes:true,attributeFilter:['src']});
+  art.addEventListener('load',refresh);
+  if(!audio.paused){active=true;refresh();state('playing');}
+})();
+</script>
 </body>
 </html>
