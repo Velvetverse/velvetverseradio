@@ -2310,7 +2310,21 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 #home .app-access-row .vv-christmas-flight{flex:1 1 0;min-width:0;height:0;align-self:center;position:relative;pointer-events:none}
 #home .vv-christmas-flight iframe{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;height:60px;border:0;display:block;overflow:hidden;background:transparent;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
 @media(max-width:1050px){#home .vv-christmas-flight{display:none!important}}
-</style><style id="vv-santa-compact-player">body:has(#noticias.active) #miniPlayer.show{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;max-width:680px;width:calc(100% - 28px);height:49px;min-height:49px;margin-left:auto;margin-right:auto;padding:4px 10px;gap:9px;border-radius:12px}body:has(#noticias.active) #miniPlayer .mini-artwork{width:34px;height:34px;min-width:34px}body:has(#noticias.active) #miniPlayer .mini-meta{flex:1;min-width:0;width:auto}body:has(#noticias.active) #miniPlayer .mini-song{font-size:13px}body:has(#noticias.active) #miniPlayer .mini-artist{font-size:11px;margin-top:2px}body:has(#noticias.active) #miniPlayer .mini-play{width:34px;height:34px;min-width:34px;font-size:15px}body:has(#noticias.active) #miniPlayer .mini-wave{display:none!important}body:has(#noticias.active) #miniPlayer .mini-volume-wrap{max-width:120px}body:has(#noticias.active) #miniPlayer .mini-volume{max-width:85px}body:has(#noticias.active) #miniPlayer .mini-live{font-size:10px;padding:5px 8px;white-space:nowrap}@media(max-width:600px){body:has(#noticias.active) #miniPlayer .mini-volume-wrap{display:none!important}}</style><style id="vv-santa-height-fix">#noticias #vvNewsFrame{min-height:1050px!important;max-height:none!important}@media(max-width:800px){#noticias #vvNewsFrame{min-height:1450px!important}}</style></head>
+</style><style id="vv-santa-compact-player">body:has(#noticias.active) #miniPlayer.show{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;max-width:680px;width:calc(100% - 28px);height:49px;min-height:49px;margin-left:auto;margin-right:auto;padding:4px 10px;gap:9px;border-radius:12px}body:has(#noticias.active) #miniPlayer .mini-artwork{width:34px;height:34px;min-width:34px}body:has(#noticias.active) #miniPlayer .mini-meta{flex:1;min-width:0;width:auto}body:has(#noticias.active) #miniPlayer .mini-song{font-size:13px}body:has(#noticias.active) #miniPlayer .mini-artist{font-size:11px;margin-top:2px}body:has(#noticias.active) #miniPlayer .mini-play{width:34px;height:34px;min-width:34px;font-size:15px}body:has(#noticias.active) #miniPlayer .mini-wave{display:none!important}body:has(#noticias.active) #miniPlayer .mini-volume-wrap{max-width:120px}body:has(#noticias.active) #miniPlayer .mini-volume{max-width:85px}body:has(#noticias.active) #miniPlayer .mini-live{font-size:10px;padding:5px 8px;white-space:nowrap}@media(max-width:600px){body:has(#noticias.active) #miniPlayer .mini-volume-wrap{display:none!important}}</style><style id="vv-santa-height-fix">#noticias #vvNewsFrame{min-height:1050px!important;max-height:none!important}@media(max-width:800px){#noticias #vvNewsFrame{min-height:1450px!important}}</style><style id="vv-sleep-timer-css">
+.vv-sleep-anchor{position:absolute;left:0;top:calc(50% + 115px + 8px);width:230px;display:flex;justify-content:center;z-index:5}
+.vv-sleep-button{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#c59be5;border:1px solid transparent;border-radius:8px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+.vv-sleep-button:hover,.vv-sleep-button:focus-visible,.vv-sleep-button[aria-expanded=true]{border-color:#a855f7;background:#21122e}
+.vv-sleep-button[data-active=true]{color:#efbaff;background:#321747}
+.vv-sleep-menu{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:210px;padding:12px;background:#190e25;border:1px solid #78449d;border-radius:10px;box-shadow:0 8px 25px #0009;color:white;text-align:center}
+.vv-sleep-menu button{background:#38204d;border:1px solid #71459a;border-radius:6px;color:white;padding:8px;cursor:pointer;font:inherit;font-size:12px}
+.vv-sleep-menu button:hover,.vv-sleep-menu button:focus-visible{background:#65358a}
+.vv-sleep-options{display:flex;justify-content:center;gap:5px;margin:10px 0}
+.vv-sleep-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:10px 16px;background:#241332;color:#fff;border:1px solid #9c55ca;border-radius:10px;z-index:9999;font-size:13px;box-shadow:0 5px 20px #0008}
+.vv-sleep-anchor [hidden],.vv-sleep-toast[hidden]{display:none!important}
+@media(max-width:900px){.vv-sleep-anchor{top:calc(50% + 100px + 8px);width:200px}}
+@media(max-width:700px){.vv-sleep-anchor{position:relative;top:auto;left:auto;width:100%;grid-row:2;margin:-20px 0 -16px}}
+</style>
+</head>
 
 <body>
 
@@ -2427,6 +2441,17 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
       >
     </div>
 
+    <div class="vv-sleep-anchor" id="vvSleepAnchor">
+      <button type="button" class="vv-sleep-button" id="vvSleepButton" aria-expanded="false" aria-controls="vvSleepMenu" aria-label="Temporizador de sono / Sleep timer">
+        <svg width="34" height="25" viewBox="0 0 48 36" aria-hidden="true"><path d="M21 5 A13 13 0 1 0 32 25 A12 12 0 0 1 21 5Z" fill="currentColor"/><g fill="currentColor" font-weight="bold"><text x="28" y="9" font-size="10">Z</text><text x="36" y="16" font-size="8">z</text><text x="42" y="23" font-size="6">z</text></g></svg>
+        <span id="vvSleepLabel">Sleep Timer</span>
+      </button>
+      <div id="vvSleepMenu" class="vv-sleep-menu" hidden>
+        <strong id="vvSleepHeading">Sleep Timer</strong>
+        <div class="vv-sleep-options"><button type="button" data-sleep-min="15">15 min</button><button type="button" data-sleep-min="30">30 min</button><button type="button" data-sleep-min="60">60 min</button></div>
+        <button type="button" id="vvSleepCancel">Cancelar</button>
+      </div>
+    </div>
     <div class="live-player-info">
 
       <div class="now-playing-label"><span class="vv-i18n" data-pt="A TOCAR AGORA" data-en="NOW PLAYING">A TOCAR AGORA</span></div>
@@ -5052,5 +5077,28 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
   setTimeout(top,100);
  });
 })();
-</script></body>
+</script><script id="vv-sleep-timer-script">
+(function(){
+  const audio=document.getElementById('liveRadio'),anchor=document.getElementById('vvSleepAnchor'),btn=document.getElementById('vvSleepButton'),label=document.getElementById('vvSleepLabel'),menu=document.getElementById('vvSleepMenu'),heading=document.getElementById('vvSleepHeading'),cancel=document.getElementById('vvSleepCancel');
+  if(!audio||!anchor||!btn)return;
+  const toast=document.createElement('div');toast.className='vv-sleep-toast';toast.hidden=true;toast.setAttribute('role','status');document.body.appendChild(toast);
+  let deadline=0,tickId=null,toastId=null,original=null,fading=false;
+  const en=()=>document.body.classList.contains('vv-site-en')||document.querySelector('[data-vv-lang="en"][aria-pressed="true"]')!==null;
+  const tr=(pt,eng)=>en()?eng:pt;
+  function notify(pt,eng){clearTimeout(toastId);toast.textContent=tr(pt,eng);toast.hidden=false;toastId=setTimeout(()=>toast.hidden=true,3000);}
+  function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false');}
+  function render(){const title=tr('Temporizador de sono','Sleep Timer');heading.textContent=title;cancel.textContent=tr('Cancelar temporizador','Cancel timer');btn.title=title;btn.setAttribute('aria-label',title);btn.dataset.active=String(!!deadline);const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));label.textContent=deadline?String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'):title;}
+  function reset(){clearInterval(tickId);tickId=null;deadline=0;if(fading&&original!==null){try{audio.volume=original;}catch(e){}}fading=false;original=null;render();}
+  function tick(){if(!deadline)return;const remaining=deadline-Date.now();if(remaining<=0){if(typeof window.vvStopRadio==='function')window.vvStopRadio();else audio.pause();reset();return;}if(remaining<=15000&&!audio.paused){if(!fading){original=audio.volume;fading=true;}try{audio.volume=Math.max(0,original*remaining/15000);}catch(e){}}render();}
+  btn.addEventListener('click',()=>{menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden));});
+  menu.querySelectorAll('[data-sleep-min]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.sleepMin);reset();deadline=Date.now()+n*60000;close();render();tickId=setInterval(tick,250);notify('A rádio vai desligar em '+n+' minutos.','Radio will stop in '+n+' minutes.');}));
+  cancel.addEventListener('click',()=>{reset();close();btn.focus();});
+  document.addEventListener('click',e=>{if(!anchor.contains(e.target))close();if(e.target.closest('[data-vv-lang]'))setTimeout(render,0);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus();}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+  ['liveVolume','miniVolume'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{if(fading)original=audio.volume;}));
+  render();
+})();
+</script>
+</body>
 </html>
