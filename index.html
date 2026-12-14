@@ -2365,6 +2365,9 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 </style>
 <style id="vv-night-mode-css">
 #vvNightOpen{align-self:center}
+.vv-night-brand{display:inline-flex;align-items:center;gap:12px}.vv-night-brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;filter:brightness(.8)}
+#vvNightClose{border:1px solid #594567;background:#1b1425;padding:9px 13px;color:#c5b0d6;letter-spacing:0;font-size:13px;font-weight:600}#vvNightClose svg{width:20px;height:20px}#vvNightClose:hover,#vvNightClose:focus-visible{background:#33243f;border-color:#a58ab7}
+@media(max-width:480px){.vv-night-brand{gap:7px;font-size:10px;letter-spacing:.06em}.vv-night-brand img{width:32px;height:32px}#vvNightClose{padding:7px 9px;font-size:11px}}
 #vvNightDialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;padding:0;overflow:auto;background:#08070c;color:#c0b1cd;font:inherit;color-scheme:dark}
 #vvNightDialog::backdrop{background:#08070c}
 #vvNightDialog[open]{display:flex;flex-direction:column}
@@ -5203,7 +5206,7 @@ language();
 })();
 </script>
 <dialog id="vvNightDialog" aria-label="Night Mode / Modo nocturno">
-<div class="vv-night-top"><span>VELVETVERSE RADIO</span><button type="button" id="vvNightClose" class="vv-night-control" aria-label="Sair do modo nocturno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6m10-10h-6V4M10 14l-6 6m10-10 6-6"/></svg></button></div>
+<div class="vv-night-top"><span class="vv-night-brand"><img src="icon-192.png.webp" alt="" width="42" height="42">VELVETVERSE RADIO</span><button type="button" id="vvNightClose" class="vv-night-control" aria-label="Sair do modo nocturno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6m10-10h-6V4M10 14l-6 6m10-10 6-6"/></svg><span id="vvNightCloseLabel">Voltar ao site</span></button></div>
 <div class="vv-night-content">
 <div id="vvNightClock">--:--</div><div id="vvNightDate"></div>
 <img id="vvNightArtwork" src="logo.png.webp" alt="">
@@ -5219,7 +5222,7 @@ const $=id=>document.getElementById(id),dialog=$('vvNightDialog'),open=$('vvNigh
 if(!dialog||!open||!audio||!favorite||!volume||!play)return;
 const en=()=>window.vvCurrentSiteLang==='en'||document.body.classList.contains('vv-site-en'),tr=(pt,e)=>en()?e:pt;
 let tick=null,noticeTimer=null,oldOverflow='';
-function language(){open.title=tr('Modo nocturno','Night Mode');open.setAttribute('aria-label',open.title);close.title=tr('Voltar ao site','Return to website');close.setAttribute('aria-label',close.title);dialog.setAttribute('aria-label',open.title);}
+function language(){open.title=tr('Modo nocturno','Night Mode');open.setAttribute('aria-label',open.title);close.title=tr('Voltar ao site','Return to website');close.setAttribute('aria-label',close.title);$('vvNightCloseLabel').textContent=close.title;dialog.setAttribute('aria-label',open.title);}
 function sync(){if(!dialog.open)return;const now=new Date(),locale=en()?'en-CA':'pt-PT';$('vvNightClock').textContent=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);$('vvNightDate').textContent=new Intl.DateTimeFormat(locale,{weekday:'long',day:'numeric',month:'long'}).format(now).toUpperCase();const src=$('liveArtwork').src;if($('vvNightArtwork').src!==src)$('vvNightArtwork').src=src;$('vvNightSong').textContent=$('liveSong').textContent.trim();$('vvNightArtist').textContent=$('liveArtist').textContent.trim();$('vvNightPlay').textContent=play.textContent.trim();$('vvNightPlay').setAttribute('aria-label',audio.paused?tr('Reproduzir','Play'):tr('Pausar','Pause'));$('vvNightFavorite').disabled=favorite.disabled;$('vvNightFavorite').setAttribute('aria-pressed',favorite.getAttribute('aria-pressed')||'false');$('vvNightFavorite').setAttribute('aria-label',favorite.getAttribute('aria-label')||'');if(document.activeElement!==nightVolume)nightVolume.value=String(Math.round(audio.volume*100));const active=$('vvSleepButton').dataset.active==='true';$('vvNightTimer').textContent=tr('Temporizador de sono','Sleep Timer')+(active?' · '+$('vvSleepLabel').textContent:'');dialog.querySelector('[data-night-min="0"]').textContent=tr('Desligado','Off');dialog.querySelector('[data-night-min="0"]').setAttribute('aria-pressed',String(!active));if(!active)dialog.querySelectorAll('[data-night-min]:not([data-night-min="0"])').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function notify(msg){clearTimeout(noticeTimer);$('vvNightNotice').textContent=msg;noticeTimer=setTimeout(()=>$('vvNightNotice').textContent='',6000);}
 open.addEventListener('click',()=>{if(dialog.open)return;language();oldOverflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';sync();tick=setInterval(sync,250);close.focus();});
