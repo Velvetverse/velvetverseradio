@@ -3562,7 +3562,8 @@ liveRadio.addEventListener('stalled', () => {
 liveRadio.addEventListener('error', () => vvScheduleRetry('error'));
 liveRadio.addEventListener('ended', () => vvScheduleRetry('ended'));
 liveRadio.addEventListener('pause', () => {
-  if (vvWantsRadio && !vvRecovering) vvScheduleRetry('unexpected pause');
+  // A native media-key pause is intentional; only reconnect on actual stream errors/stalls.
+  if (vvWantsRadio && !vvRecovering && liveRadio.paused && !liveRadio.error && !liveRadio.ended) vvStopRadio();
 });
 setInterval(() => {
   if (!vvWantsRadio || vvRetryTimer !== null) return;
@@ -5252,7 +5253,7 @@ language();
     const key=JSON.stringify([title,performer,cover]);
     if(key===last)return;
     try{
-      session.metadata=new MediaMetadata({title:title,artist:performer,album:'VelvetVerse Radio • LIVE',artwork:[{src:cover}]});
+      session.metadata=new MediaMetadata({title:title,artist:performer,album:'VelvetVerse Radio • LIVE',artwork:[{src:cover},{src:new URL('icon-192.png.webp',document.baseURI).href,sizes:'192x192',type:'image/webp'}]});
       last=key;
     }catch(e){}
   }
