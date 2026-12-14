@@ -2311,8 +2311,8 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 #home .vv-christmas-flight iframe{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;height:60px;border:0;display:block;overflow:hidden;background:transparent;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
 @media(max-width:1050px){#home .vv-christmas-flight{display:none!important}}
 </style><style id="vv-santa-compact-player">body:has(#noticias.active) #miniPlayer.show{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;max-width:680px;width:calc(100% - 28px);height:49px;min-height:49px;margin-left:auto;margin-right:auto;padding:4px 10px;gap:9px;border-radius:12px}body:has(#noticias.active) #miniPlayer .mini-artwork{width:34px;height:34px;min-width:34px}body:has(#noticias.active) #miniPlayer .mini-meta{flex:1;min-width:0;width:auto}body:has(#noticias.active) #miniPlayer .mini-song{font-size:13px}body:has(#noticias.active) #miniPlayer .mini-artist{font-size:11px;margin-top:2px}body:has(#noticias.active) #miniPlayer .mini-play{width:34px;height:34px;min-width:34px;font-size:15px}body:has(#noticias.active) #miniPlayer .mini-wave{display:none!important}body:has(#noticias.active) #miniPlayer .mini-volume-wrap{max-width:120px}body:has(#noticias.active) #miniPlayer .mini-volume{max-width:85px}body:has(#noticias.active) #miniPlayer .mini-live{font-size:10px;padding:5px 8px;white-space:nowrap}@media(max-width:600px){body:has(#noticias.active) #miniPlayer .mini-volume-wrap{display:none!important}}</style><style id="vv-santa-height-fix">#noticias #vvNewsFrame{min-height:1050px!important;max-height:none!important}@media(max-width:800px){#noticias #vvNewsFrame{min-height:1450px!important}}</style><style id="vv-sleep-timer-css">
-.vv-sleep-anchor{position:absolute;left:0;top:calc(50% + 115px + 8px);width:230px;display:flex;justify-content:center;z-index:5}
-.vv-sleep-button{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#c59be5;border:1px solid transparent;border-radius:8px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+.vv-sleep-anchor{position:absolute;left:0;top:calc(50% + 115px + 10px);width:230px;display:flex;justify-content:center;z-index:5}
+.vv-sleep-button{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#c59be5;border:1px solid transparent;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .vv-sleep-button:hover,.vv-sleep-button:focus-visible,.vv-sleep-button[aria-expanded=true]{border-color:#a855f7;background:#21122e}
 .vv-sleep-button[data-active=true]{color:#efbaff;background:#321747}
 .vv-sleep-menu{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:210px;padding:12px;background:#190e25;border:1px solid #78449d;border-radius:10px;box-shadow:0 8px 25px #0009;color:white;text-align:center}
@@ -2443,7 +2443,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 
     <div class="vv-sleep-anchor" id="vvSleepAnchor">
       <button type="button" class="vv-sleep-button" id="vvSleepButton" aria-expanded="false" aria-controls="vvSleepMenu" aria-label="Temporizador de sono / Sleep timer">
-        <svg width="34" height="25" viewBox="0 0 48 36" aria-hidden="true"><path d="M21 5 A13 13 0 1 0 32 25 A12 12 0 0 1 21 5Z" fill="currentColor"/><g fill="currentColor" font-weight="bold"><text x="28" y="9" font-size="10">Z</text><text x="36" y="16" font-size="8">z</text><text x="42" y="23" font-size="6">z</text></g></svg>
+        <svg width="44" height="33" viewBox="0 0 48 36" aria-hidden="true"><path d="M21 5 A13 13 0 1 0 32 25 A12 12 0 0 1 21 5Z" fill="currentColor"/><g fill="currentColor" font-weight="bold"><text x="28" y="9" font-size="10">Z</text><text x="36" y="16" font-size="8">z</text><text x="42" y="23" font-size="6">z</text></g></svg>
         <span id="vvSleepLabel">Sleep Timer</span>
       </button>
       <div id="vvSleepMenu" class="vv-sleep-menu" hidden>
@@ -5085,7 +5085,7 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
   let deadline=0,tickId=null,toastId=null,original=null,fading=false;
   const en=()=>document.body.classList.contains('vv-site-en')||document.querySelector('[data-vv-lang="en"][aria-pressed="true"]')!==null;
   const tr=(pt,eng)=>en()?eng:pt;
-  function notify(pt,eng){clearTimeout(toastId);toast.textContent=tr(pt,eng);toast.hidden=false;toastId=setTimeout(()=>toast.hidden=true,3000);}
+  function notify(pt,eng){clearTimeout(toastId);toast.textContent=tr(pt,eng);toast.hidden=false;toastId=setTimeout(()=>toast.hidden=true,6000);}
   function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false');}
   function render(){const title=tr('Temporizador de sono','Sleep Timer');heading.textContent=title;cancel.textContent=tr('Cancelar temporizador','Cancel timer');btn.title=title;btn.setAttribute('aria-label',title);btn.dataset.active=String(!!deadline);const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));label.textContent=deadline?String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'):title;}
   function reset(){clearInterval(tickId);tickId=null;deadline=0;if(fading&&original!==null){try{audio.volume=original;}catch(e){}}fading=false;original=null;render();}
