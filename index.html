@@ -2324,6 +2324,30 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 @media(max-width:900px){.vv-sleep-anchor{top:calc(50% + 100px + 8px);width:200px}}
 @media(max-width:700px){.vv-sleep-anchor{position:relative;top:auto;left:auto;width:100%;grid-row:2;margin:-20px 0 -16px}}
 </style>
+<style id="vv-share-favorites-css">
+.vv-social-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;border:1px solid transparent;border-radius:7px;padding:5px;background:transparent;color:#c59be5;cursor:pointer;font:inherit;line-height:1}
+.vv-social-control:hover,.vv-social-control:focus-visible{background:#39204d;border-color:#a855f7}
+.vv-social-control svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vv-social-control[aria-pressed=true]{color:#ff4898}.vv-social-control[aria-pressed=true] svg{fill:currentColor}
+.vv-social-control:disabled{opacity:.35;cursor:default}
+.vv-live-title-row{display:flex;align-items:center;gap:9px;min-width:0}.vv-live-title-row #liveSong{min-width:0;overflow-wrap:anywhere}
+#vvLiveFavorite{align-self:flex-start;margin-top:5px}
+#vvShareRadio{align-self:center}
+#recentTracks .track-time{display:flex;justify-content:flex-end;align-items:center}
+.vv-fav-toggle{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:8px;border:1px solid #78449d;border-radius:8px;background:transparent;color:#dec5f0;font:inherit;font-size:13px;cursor:pointer}
+.vv-fav-toggle:hover,.vv-fav-toggle:focus-visible{background:#39204d}
+#vvFavoritesList{max-height:310px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#vvFavoritesList[hidden],#recentTracks[hidden],#vvShareMenu[hidden],#vvSocialStatus[hidden]{display:none!important}
+.vv-favorite-item{display:flex;align-items:center;gap:10px;padding:8px;background:#ffffff08;border:1px solid #ffffff10;border-radius:8px}
+.vv-favorite-item .vv-favorite-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+.vv-favorite-item small{display:block;color:#c4c0df;font-size:12px;margin-top:4px}
+#vvShareMenu{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:210px;box-sizing:border-box;background:#190e25;border:1px solid #78449d;padding:10px;border-radius:10px;box-shadow:0 8px 25px #0009;text-align:center;z-index:22}
+#vvShareMenu a,#vvShareMenu button{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px;border:1px solid #71459a;border-radius:6px;background:#38204d;color:white;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+#vvShareMenu a:hover,#vvShareMenu button:hover{background:#65358a}
+#vvSocialStatus{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:85vw;padding:10px 16px;background:#241332;color:white;border:1px solid #9c55ca;border-radius:10px;z-index:2147483647;font-size:13px;text-align:center;pointer-events:none}
+.recent-panel.vv-notice-active #vvFavoritesToggle,.recent-panel.vv-notice-active #vvFavoritesList{display:none!important}
+@media(max-width:700px){.vv-live-title-row{justify-content:center}.vv-social-control{min-width:32px;min-height:32px}}
+</style>
 </head>
 
 <body>
@@ -2446,7 +2470,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
         <svg width="44" height="33" viewBox="0 0 48 36" aria-hidden="true"><path d="M21 5 A13 13 0 1 0 32 25 A12 12 0 0 1 21 5Z" fill="currentColor"/><g fill="currentColor" font-weight="bold"><text x="28" y="9" font-size="10">Z</text><text x="36" y="16" font-size="8">z</text><text x="42" y="23" font-size="6">z</text></g></svg>
         <span id="vvSleepLabel">Sleep Timer</span>
       </button>
-      <div id="vvSleepMenu" class="vv-sleep-menu" hidden>
+      <button type="button" id="vvShareRadio" class="vv-social-control" aria-expanded="false" aria-controls="vvShareMenu" aria-label="Partilhar a rádio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button><div id="vvShareMenu" hidden><strong id="vvShareHeading">Partilhar a rádio</strong><a id="vvShareWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="vvShareEmail">E-mail</a><button type="button" id="vvShareCopy">Copiar endereço</button></div><div id="vvSleepMenu" class="vv-sleep-menu" hidden>
         <strong id="vvSleepHeading">Sleep Timer</strong>
         <div class="vv-sleep-options"><button type="button" data-sleep-min="15">15 min</button><button type="button" data-sleep-min="30">30 min</button><button type="button" data-sleep-min="60">60 min</button></div>
         <button type="button" id="vvSleepCancel">Cancelar</button>
@@ -2456,9 +2480,9 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 
       <div class="now-playing-label"><span class="vv-i18n" data-pt="A TOCAR AGORA" data-en="NOW PLAYING">A TOCAR AGORA</span></div>
 
-      <div class="song-title" id="liveSong">
+      <div class="vv-live-title-row"><div class="song-title" id="liveSong">
         A carregar...
-      </div>
+      </div><button type="button" id="vvLiveFavorite" class="vv-social-control" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
 
       <div class="artist-name" id="liveArtist">
         VelvetVerse Radio
@@ -2556,6 +2580,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
           <h2><span class="vv-i18n" data-pt="♫ Últimas 5 músicas" data-en="♫ Last 5 Tracks">♫ Últimas 5 músicas</span></h2>
         </div>
 
+        <div class="track-list" id="vvFavoritesList" hidden></div>
         <div class="track-list" id="recentTracks">
 
   <div class="track">
@@ -2563,7 +2588,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <img class="track-cover" src="logo.png.webp" alt="">
     <div class="track-song">A carregar...</div>
     <div class="track-artist">VelvetVerse Radio</div>
-    <div class="track-time">--:--</div>
+<div class="track-time"><button type="button" class="vv-social-control vv-recent-favorite" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
   </div>
 
   <div class="track">
@@ -2571,7 +2596,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <img class="track-cover" src="logo.png.webp" alt="">
     <div class="track-song">A carregar...</div>
     <div class="track-artist">VelvetVerse Radio</div>
-    <div class="track-time">--:--</div>
+<div class="track-time"><button type="button" class="vv-social-control vv-recent-favorite" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
   </div>
 
   <div class="track">
@@ -2579,7 +2604,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <img class="track-cover" src="logo.png.webp" alt="">
     <div class="track-song">A carregar...</div>
     <div class="track-artist">VelvetVerse Radio</div>
-    <div class="track-time">--:--</div>
+<div class="track-time"><button type="button" class="vv-social-control vv-recent-favorite" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
   </div>
 
   <div class="track">
@@ -2587,7 +2612,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <img class="track-cover" src="logo.png.webp" alt="">
     <div class="track-song">A carregar...</div>
     <div class="track-artist">VelvetVerse Radio</div>
-    <div class="track-time">--:--</div>
+<div class="track-time"><button type="button" class="vv-social-control vv-recent-favorite" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
   </div>
 
   <div class="track">
@@ -2595,11 +2620,11 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <img class="track-cover" src="logo.png.webp" alt="">
     <div class="track-song">A carregar...</div>
     <div class="track-artist">VelvetVerse Radio</div>
-    <div class="track-time">--:--</div>
+<div class="track-time"><button type="button" class="vv-social-control vv-recent-favorite" aria-pressed="false" aria-label="Guardar nos favoritos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>
   </div>
 
 </div>
-
+<button type="button" id="vvFavoritesToggle" class="vv-fav-toggle" aria-expanded="false" aria-controls="vvFavoritesList">♡ Os meus favoritos (0)</button>
       </div>
 
     </section>
@@ -3963,6 +3988,7 @@ async function updateLiveTrack() {
     liveSong.textContent = display.song;
     miniArtist.textContent = display.artist;
     miniSong.textContent = display.song;
+    if(window.vvSetFavoriteTrack)window.vvSetFavoriteTrack(document.getElementById('vvLiveFavorite'),display,artist,song);
 
     if (display.technical && !rubricCoverFor(artist, song)) {
       liveLastTrack = '';
@@ -4095,7 +4121,7 @@ async function updateRecentTracks() {
         item.date ||
         '';
 
-      row.querySelector('.track-time').textContent = '';
+      if(window.vvSetFavoriteTrack)window.vvSetFavoriteTrack(row.querySelector('.vv-recent-favorite'),display,artist,song);
 
       const cover = row.querySelector('.track-cover');
       cover.onerror = () => { cover.onerror = null; cover.src = 'logo.png.webp'; };
@@ -5098,6 +5124,37 @@ document.querySelectorAll('[data-vv-lang]').forEach(b=>b.addEventListener('click
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
   ['liveVolume','miniVolume'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{if(fading)original=audio.volume;}));
   render();
+})();
+</script>
+<script id="vv-share-favorites-script">
+(function(){
+const url='https://velvetverseradio.com/', key='vv-favorites-v1', live=document.getElementById('vvLiveFavorite'),list=document.getElementById('vvFavoritesList'),recent=document.getElementById('recentTracks'),toggle=document.getElementById('vvFavoritesToggle'),shareBtn=document.getElementById('vvShareRadio'),shareMenu=document.getElementById('vvShareMenu');
+if(!live||!list||!recent||!toggle||!shareBtn||!shareMenu)return;
+const status=document.createElement('div');status.id='vvSocialStatus';status.hidden=true;status.setAttribute('role','status');document.body.appendChild(status);
+const en=()=>document.body.classList.contains('vv-site-en')||document.querySelector('[data-vv-lang="en"][aria-pressed="true"]')!==null;
+const tr=(pt,e)=>en()?e:pt;
+let favorites=[],show=false,toastTimer;
+try{const stored=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(stored))favorites=stored.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.artist==='string').slice(0,500);}catch(e){}
+const tracks=new WeakMap();
+const norm=s=>String(s||'').trim().toLowerCase().normalize('NFC');
+const id=(a,t)=>JSON.stringify([norm(a),norm(t)]);
+function notice(pt,e){clearTimeout(toastTimer);status.textContent=tr(pt,e);status.hidden=false;toastTimer=setTimeout(()=>status.hidden=true,3500);}
+function save(){try{localStorage.setItem(key,JSON.stringify(favorites));return true;}catch(e){notice('Não foi possível guardar neste navegador.','Could not save in this browser.');return false;}}
+function paint(b){const t=tracks.get(b),active=!!t&&favorites.some(x=>x.id===t.id);b.disabled=!t;b.setAttribute('aria-pressed',String(active));const text=active?tr('Retirar dos favoritos','Remove from favourites'):tr('Guardar nos favoritos','Save to favourites');b.title=text;b.setAttribute('aria-label',text);}
+function render(){document.querySelectorAll('#vvLiveFavorite,.vv-recent-favorite').forEach(paint);toggle.textContent=show?tr('← Voltar às últimas 5 músicas','← Back to last 5 tracks'):tr('♡ Os meus favoritos','♡ My Favourites')+' ('+favorites.length+')';toggle.setAttribute('aria-expanded',String(show));recent.hidden=show;list.hidden=!show;if(!show)return;list.replaceChildren();if(!favorites.length){const p=document.createElement('p');p.textContent=tr('Ainda não guardaste nenhuma música.','No favourite tracks yet.');list.append(p);return;}favorites.forEach(t=>{const row=document.createElement('div');row.className='vv-favorite-item';const copy=document.createElement('div');copy.className='vv-favorite-copy';const title=document.createElement('strong');title.textContent=t.title;const artist=document.createElement('small');artist.textContent=t.artist;copy.append(title,artist);const b=document.createElement('button');b.type='button';b.className='vv-social-control';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';tracks.set(b,t);paint(b);b.addEventListener('click',()=>change(t));row.append(copy,b);list.append(row);});}
+function change(t){if(!t)return;const exists=favorites.some(x=>x.id===t.id);if(exists)favorites=favorites.filter(x=>x.id!==t.id);else{if(favorites.length>=500){notice('Limite de 500 favoritos.','500 favourites limit reached.');return;}favorites.unshift(t);}const ok=save();render();if(ok)notice(exists?'Música retirada dos favoritos.':'Música guardada nos favoritos.',exists?'Track removed from favourites.':'Track saved to favourites.');}
+window.vvSetFavoriteTrack=(b,display,a,t)=>{if(!b)return;const valid=display&&!display.technical&&norm(a)&&norm(t)&&!/^unknown (artist|track)$|^velvetverse radio$|^emissão ao vivo$|^a carregar[.]*$/i.test(String(t).trim())&&!/^unknown artist$/i.test(String(a).trim());if(valid)tracks.set(b,{id:id(a,t),title:display.song,artist:display.artist});else tracks.delete(b);paint(b);};
+document.querySelectorAll('#vvLiveFavorite,.vv-recent-favorite').forEach(b=>b.addEventListener('click',()=>change(tracks.get(b))));
+toggle.addEventListener('click',()=>{show=!show;render();});
+function close(){shareMenu.hidden=true;shareBtn.setAttribute('aria-expanded','false');}
+function language(){const title=tr('Partilhar a rádio','Share radio');shareBtn.title=title;shareBtn.setAttribute('aria-label',title);document.getElementById('vvShareHeading').textContent=title;document.getElementById('vvShareCopy').textContent=tr('Copiar endereço','Copy link');const message=tr('Ouve a VelvetVerse Radio','Listen to VelvetVerse Radio');document.getElementById('vvShareWhatsApp').href='https://wa.me/?text='+encodeURIComponent(message+' '+url);document.getElementById('vvShareEmail').href='mailto:?subject='+encodeURIComponent('VelvetVerse Radio')+'&body='+encodeURIComponent(message+' '+url);render();}
+shareBtn.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'VelvetVerse Radio',text:tr('Ouve a nossa rádio','Listen to our radio'),url});return;}catch(e){if(e.name==='AbortError')return;}}document.getElementById('vvSleepMenu').hidden=true;document.getElementById('vvSleepButton').setAttribute('aria-expanded','false');shareMenu.hidden=!shareMenu.hidden;shareBtn.setAttribute('aria-expanded',String(!shareMenu.hidden));});
+document.getElementById('vvShareCopy').addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(url);notice('Endereço copiado.','Link copied.');close();}catch(e){window.prompt(tr('Copia este endereço:','Copy this link:'),url);}});
+document.addEventListener('click',e=>{if(!shareMenu.contains(e.target)&&!shareBtn.contains(e.target))close();if(e.target.closest('[data-vv-lang]'))setTimeout(language,0);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shareMenu.hidden){close();shareBtn.focus();}});
+document.getElementById('vvSleepButton').addEventListener('click',close);
+window.addEventListener('storage',e=>{if(e.key===key){try{const a=JSON.parse(e.newValue||'[]');if(Array.isArray(a))favorites=a.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.artist==='string').slice(0,500);}catch(e){}render();}});
+language();
 })();
 </script>
 </body>
