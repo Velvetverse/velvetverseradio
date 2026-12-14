@@ -5326,6 +5326,7 @@ const quick=[['song','A tocar agora','Now playing'],['program','Programa actual'
 function answer(key){
 let a='',links=[];
 switch(key){
+case 'recent':case 'previous':{const rows=[...document.querySelectorAll('#recentTracks .track')].map(row=>({song:row.querySelector('.track-song')?.textContent.trim(),artist:row.querySelector('.track-artist')?.textContent.trim()})).filter(x=>x.song&&x.artist&&!/carregar|loading|^--|^unknown track$/i.test(x.song));const currentSong=norm(txt('liveSong')),currentArtist=norm(txt('liveArtist'));const previous=rows.filter(x=>norm(x.song)!==currentSong||norm(x.artist)!==currentArtist);const selected=key==='previous'?previous.slice(0,1):rows.slice(0,5);a=selected.length?(key==='previous'?t('Última música que passou: ','Last song played: ')+selected[0].song+' — '+selected[0].artist:t('Histórico recente:\n','Recent tracks:\n')+selected.map((x,i)=>(i+1)+'. '+x.song+' — '+x.artist).join('\n')):t('O histórico ainda não está disponível.','Recent track history is not available yet.');break;}
 case 'song':{const song=txt('liveSong'),artist=txt('liveArtist');a=!song||/carregar|loading/i.test(song)?t('Os dados da música ainda estão a carregar.','Track information is still loading.'):t('A tocar agora: ','Now playing: ')+song+(artist?' — '+artist:'');break;}
 case 'program':a=t('Programa indicado no player: ','Show listed on the player: ')+txt('liveProgramName')+' — '+txt('liveProgramHost').replace(/^com\s+/i,t('com ','with '));links=[[t('Ver programação completa','View full schedule'),'schedule']];break;
 case 'schedule':a=t('A programação completa está disponível no nosso horário oficial, com horas de Toronto.','Our full schedule is available in the official timetable, in Toronto time.');links=[[t('Abrir programação','Open schedule'),'schedule']];break;
@@ -5370,6 +5371,9 @@ async function namedSchedule(question){
  message(response,false,[[t('Ver programação completa','View full schedule'),'schedule']]);return true;
 }
 function classify(v){const q=norm(v);
+if(/\b(ultimas|ultimos|recentes|historico|history|recent tracks|recent songs|last five|last 5|previous songs)\b/.test(q))return 'recent';
+if(/\b(ultima|ultimo|anterior|last|previous)\b/.test(q)&&/\b(musica|musicas|cancao|song|track|played|tocou|passou|artist|artista)\b/.test(q)||/\b(que passou|que tocou|what played before)\b/.test(q))return 'previous';
+
 if(/\b(submit|submission|enviar|submeter|candidat|mp3|wav|divulgar|send music)\b/.test(q))return 'submit';
 if(/\b(pedir|pedido|pedidos|request|dedicatoria)\b/.test(q))return 'requests';
 if(/open stage/.test(q))return 'open';
