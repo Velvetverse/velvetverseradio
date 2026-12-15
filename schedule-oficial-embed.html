@@ -92,10 +92,44 @@ let zonePref='auto';try{zonePref=localStorage.getItem('vv_schedule_zone')||'auto
 function validZone(z){try{new Intl.DateTimeFormat('en',{timeZone:z});return true}catch(e){return false}}
 if(zonePref!=='auto'&&!validZone(zonePref))zonePref='auto';
 const zone=()=>zonePref==='auto'?localZone:zonePref;
-function zoneName(v){const names={'Europe/Lisbon':tr('Portugal continental — Lisboa, Porto, Faro','Mainland Portugal — Lisbon, Porto, Faro'),'Atlantic/Madeira':tr('Portugal — Madeira','Portugal — Madeira'),'Atlantic/Azores':tr('Portugal — Açores','Portugal — Azores'),'America/Toronto':tr('Canadá — Toronto','Canada — Toronto')};return names[v]||v.replace(/_/g,' ')}
+const primaryZones=[
+['Europe/Lisbon','Portugal continental — Lisboa, Porto, Braga, Coimbra, Faro','Mainland Portugal — Lisbon, Porto, Braga, Coimbra, Faro'],
+['Atlantic/Madeira','Portugal — Madeira (Funchal)','Portugal — Madeira (Funchal)'],
+['Atlantic/Azores','Portugal — Açores (Ponta Delgada, Angra do Heroísmo, Horta)','Portugal — Azores (Ponta Delgada, Angra do Heroísmo, Horta)'],
+['America/Toronto','Canadá — Toronto, Mississauga, Ottawa, Montreal','Canada — Toronto, Mississauga, Ottawa, Montreal'],
+['America/Halifax','Canadá — Halifax','Canada — Halifax'],
+['America/St_Johns','Canadá — Newfoundland (St. John’s)','Canada — Newfoundland (St. John’s)'],
+['America/Winnipeg','Canadá — Winnipeg','Canada — Winnipeg'],
+['America/Edmonton','Canadá — Calgary, Edmonton','Canada — Calgary, Edmonton'],
+['America/Vancouver','Canadá — Vancouver','Canada — Vancouver'],
+['America/Sao_Paulo','Brasil — Brasília, São Paulo, Rio de Janeiro, Porto Alegre','Brazil — Brasília, São Paulo, Rio de Janeiro, Porto Alegre'],
+['America/Recife','Brasil — Recife','Brazil — Recife'],
+['America/Bahia','Brasil — Salvador','Brazil — Salvador'],
+['America/Manaus','Brasil — Manaus','Brazil — Manaus'],
+['America/Rio_Branco','Brasil — Rio Branco','Brazil — Rio Branco'],
+['America/Noronha','Brasil — Fernando de Noronha','Brazil — Fernando de Noronha'],
+['Africa/Luanda','Angola — Luanda','Angola — Luanda'],
+['Africa/Maputo','Moçambique — Maputo','Mozambique — Maputo'],
+['Atlantic/Cape_Verde','Cabo Verde — Praia, Mindelo','Cape Verde — Praia, Mindelo'],
+['Africa/Bissau','Guiné-Bissau — Bissau','Guinea-Bissau — Bissau'],
+['Africa/Sao_Tome','São Tomé e Príncipe','São Tomé and Príncipe'],
+['Asia/Dili','Timor-Leste — Díli','Timor-Leste — Dili'],
+['Europe/London','Reino Unido — Londres','United Kingdom — London'],
+['Europe/Paris','França — Paris','France — Paris'],
+['Europe/Madrid','Espanha — Madrid, Barcelona','Spain — Madrid, Barcelona'],
+['Atlantic/Canary','Espanha — Ilhas Canárias','Spain — Canary Islands'],
+['Europe/Berlin','Alemanha — Berlim','Germany — Berlin'],
+['Europe/Zurich','Suíça — Zurique, Genebra','Switzerland — Zurich, Geneva'],
+['Europe/Luxembourg','Luxemburgo','Luxembourg'],
+['America/New_York','Estados Unidos — Nova Iorque, Boston, Miami','United States — New York, Boston, Miami'],
+['America/Chicago','Estados Unidos — Chicago','United States — Chicago'],
+['America/Denver','Estados Unidos — Denver','United States — Denver'],
+['America/Los_Angeles','Estados Unidos — Los Angeles, San Francisco','United States — Los Angeles, San Francisco']
+].filter(x=>validZone(x[0]));
+function zoneName(v){const entry=primaryZones.find(x=>x[0]===v);return entry?tr(entry[1],entry[2]):v.replace(/_/g,' ').replaceAll('/',' — ')}
 function zoneLabel(){return zonePref==='auto'?tr('Hora local','Local time'):zoneName(zone())}
-const zones=[...new Set([reminderZone,'Europe/Lisbon','Atlantic/Madeira','Atlantic/Azores',localZone,'Europe/London','Europe/Paris','America/Sao_Paulo','America/New_York','America/Vancouver',...(typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('timeZone'):[])])].filter(validZone);
-function zoneUI(){const z=$('vvZone');if(z.dataset.lang!==lang){z.replaceChildren();const auto=el('option','',tr('Automático — hora local','Automatic — local time'));auto.value='auto';z.append(auto);zones.forEach(v=>{const o=el('option','',zoneName(v));o.value=v;z.append(o)});z.dataset.lang=lang;}z.value=zonePref;$('vvZoneLabel').textContent=tr('🌍 Fuso horário','🌍 Time zone');document.querySelector('.intro p').textContent=tr('Descobre os nossos programas e locutores. Horários no fuso seleccionado.','Discover our shows and presenters. Times in the selected time zone.');$('vvZoneClock').textContent=tr('Estúdio: ','Studio: ')+fmt(new Date(),reminderZone)+' · Toronto';}
+const zones=[...new Set([localZone,...(typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('timeZone'):[])])].filter(v=>validZone(v)&&!primaryZones.some(x=>x[0]===v));
+function zoneUI(){const z=$('vvZone');if(z.dataset.lang!==lang){z.replaceChildren();const auto=el('option','',tr('Automático — hora local do dispositivo','Automatic — device local time'));auto.value='auto';z.append(auto);const main=el('optgroup');main.label=tr('Principais países e cidades','Main countries and cities');primaryZones.forEach(([v])=>{const o=el('option','',zoneName(v));o.value=v;main.append(o)});z.append(main);const other=el('optgroup');other.label=tr('Outros fusos horários internacionais','Other international time zones');zones.forEach(v=>{const o=el('option','',zoneName(v));o.value=v;other.append(o)});if(zonePref!=='auto'&&!primaryZones.some(x=>x[0]===zonePref)&&!zones.includes(zonePref)){const o=el('option','',zoneName(zonePref));o.value=zonePref;other.append(o)}z.append(other);z.dataset.lang=lang;}z.value=zonePref;$('vvZoneLabel').textContent=tr('🌍 Fuso horário','🌍 Time zone');document.querySelector('.intro p').textContent=tr('Descobre os nossos programas e locutores. Horários no fuso seleccionado.','Discover our shows and presenters. Times in the selected time zone.');$('vvZoneClock').textContent=tr('Estúdio: ','Studio: ')+fmt(new Date(),reminderZone)+' · Toronto';}
 function fmt(date,z=zone()){return new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date)}
 function dateKey(date,z=zone()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
 function dayObject(key){return new Date(key+'T00:00:00Z')}
