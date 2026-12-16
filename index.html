@@ -4328,11 +4328,11 @@ function renderFeaturedComments(container){
 async function loadApprovedComments(){
   const approvedComments = document.getElementById('approved-comments');
 
-  renderFeaturedComments(approvedComments);
+  approvedComments.replaceChildren();
 
   try{
     const response = await fetch(
-      `${COMMENTS_SUPABASE_URL}/rest/v1/comments?select=name,photo,comment,created_at&approved=eq.true&order=created_at.asc`,
+      `${COMMENTS_SUPABASE_URL}/rest/v1/comments?select=name,photo,comment,created_at&approved=eq.true&order=created_at.desc`,
       {
         headers: {
           'apikey': COMMENTS_SUPABASE_KEY
@@ -4382,6 +4382,8 @@ async function loadApprovedComments(){
 
   }catch(error){
     console.error('Could not load approved comments:', error);
+  }finally{
+    renderFeaturedComments(approvedComments);
   }
 }
 
