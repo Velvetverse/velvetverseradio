@@ -2177,7 +2177,7 @@ border-radius:0 0 16px 16px;
 #top5latino .t5-rank{display:flex;align-items:center;justify-content:center;min-height:86px;width:82px;padding:7px;border:1px solid #a34cbb;border-radius:12px;background:#20102f;font-size:38px;color:#ffca75;box-shadow:0 0 14px #ad31dd35}
 #top5latino .t5-card:first-child .t5-rank{border-color:#edaa4b}
 #top5latino .t5-embedded{min-width:0;width:100%;height:175px;overflow:hidden;border:2px solid #bc43f4;border-radius:13px;box-shadow:0 0 0 1px #e484ff75,0 0 16px #bb39ec9c;background:#1c1227}
-#top5latino .t5-embedded iframe{display:block;width:100%;height:175px;border:0}
+#top5latino .t5-embedded iframe{display:block;width:100%;height:175px;border:0;color-scheme:dark;background:#17131b}
 #top5latino .t5-position{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:6px;min-height:86px;width:112px;border:1px solid #8637a5;border-radius:12px;background:#20102f;color:#ffd597;font-size:13px}
 #top5latino .t5-position span{font-size:11px;color:#f08be5}
 @media(max-width:850px){#top5latino .t5-card{grid-template-columns:56px minmax(0,1fr) 68px;gap:7px;padding:4px 2px;min-height:185px}#top5latino .t5-rank{width:56px;font-size:23px;min-height:70px}#top5latino .t5-position{width:68px;min-height:70px;font-size:11px}#top5latino .t5-position span{font-size:10px}#top5latino .t5-embedded{height:175px}#top5latino .t5-embedded iframe{height:175px}}
@@ -4897,7 +4897,7 @@ document.addEventListener("DOMContentLoaded", function () {
    const frame=document.createElement('iframe');frame.title='Apple Music: '+song.title+' — '+song.artist;
    frame.loading='lazy';frame.allow='autoplay *; encrypted-media *; fullscreen *';
    frame.referrerPolicy='strict-origin-when-cross-origin';
-   frame.src='https://embed.music.apple.com/us/song/'+song.id;
+   frame.src='https://embed.music.apple.com/us/song/'+song.id+'?theme=dark';
    player.append(frame);frames.push(frame);
    const status=document.createElement('div');status.className='t5-position';
    const label=document.createElement('strong');label.textContent='PUESTO '+(i+1);label.className='t5-rank-word';label.dataset.rank=String(i+1);
@@ -4907,7 +4907,7 @@ document.addEventListener("DOMContentLoaded", function () {
   window.vvApplyTop5Language?.();
  }
  window.stopTop5Audio=function(){frames.forEach(frame=>{if(frame.getAttribute('src')!=='about:blank')frame.setAttribute('src','about:blank')});};
- window.resumeTop5Audio=function(){frames.forEach((frame,i)=>{const expected='https://embed.music.apple.com/us/song/'+songs[i].id;if(frame.getAttribute('src')!==expected)frame.setAttribute('src',expected)});};
+ window.resumeTop5Audio=function(){frames.forEach((frame,i)=>{const expected='https://embed.music.apple.com/us/song/'+songs[i].id+'?theme=dark';if(frame.getAttribute('src')!==expected)frame.setAttribute('src',expected)});};
  drawSongs();
  (async function loadEditorialEdition(){
   try{
