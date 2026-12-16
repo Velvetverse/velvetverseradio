@@ -1,37 +1,37 @@
 {
-  "edition_date": "2026-11-27",
+  "edition_date": "2026-12-18",
   "type": "VelvetVerse Radio editorial selection",
   "voting_enabled": false,
   "songs": [
     {
       "rank": 1,
-      "title": "DtMF",
-      "artist": "Bad Bunny",
-      "id": "1787023936"
+      "title": "Desde Que Te Tengo",
+      "artist": "Carín León",
+      "id": "6763670998"
     },
     {
       "rank": 2,
-      "title": "Suzuki",
-      "artist": "Fuerza Regida",
-      "id": "6812477298"
+      "title": "Nieve en Verano",
+      "artist": "Manny Cruz & Juan Luis Guerra",
+      "id": "6795173387"
     },
     {
       "rank": 3,
-      "title": "Ayúdame",
-      "artist": "Los Dos de Tamaulipas",
-      "id": "1880109891"
+      "title": "Cuando Se Haga De Noche",
+      "artist": "Intocable",
+      "id": "6807921377"
     },
     {
       "rank": 4,
-      "title": "Te Estoy Correteando",
-      "artist": "LATIN MAFIA & Fred again..",
-      "id": "6796842545"
+      "title": "Pa' Él",
+      "artist": "Los Ángeles Azules & TINI",
+      "id": "6797863582"
     },
     {
       "rank": 5,
-      "title": "Ahí",
-      "artist": "KAROL G & Drake",
-      "id": "6796864746"
+      "title": "Todo Pasa Por Algo",
+      "artist": "Banda El Recodo de Cruz Lizárraga",
+      "id": "6820191821"
     }
   ]
 }
