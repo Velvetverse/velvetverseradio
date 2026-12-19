@@ -2590,6 +2590,31 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 </div>
 
       <div class="panel recent-panel">
+<!-- Christmas card: automatically restores the recent tracks on 26 Dec, Toronto time. -->
+<style id="vv-christmas-card-css">
+#vv-christmas-card{display:none}
+.recent-panel.vv-christmas-active{padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.recent-panel.vv-christmas-active > .panel-heading,.recent-panel.vv-christmas-active > #recentTracks,.recent-panel.vv-christmas-active > #vvFavoritesList,.recent-panel.vv-christmas-active > #vvFavoritesToggle{display:none!important}
+.recent-panel.vv-christmas-active > #vv-christmas-card{display:block;width:100%;height:auto;object-fit:contain;border-radius:13px}
+</style>
+<img id="vv-christmas-card" data-src="VelvetVerse%20Radio%20-%20Feliz%20Natal.webp" width="1536" height="1024" alt="VelvetVerse Radio — Feliz Natal · Merry Christmas">
+<script id="vv-christmas-card-js">
+(function(){
+  const card=document.getElementById('vv-christmas-card');
+  const panel=card.parentElement;
+  const expiry=Date.parse('2026-12-26T00:00:00-05:00');
+  function sync(){
+    const active=Date.now()<expiry;
+    if(active && !card.hasAttribute('src')) card.src=card.dataset.src;
+    panel.classList.toggle('vv-christmas-active',active);
+  }
+  sync();
+  const remaining=expiry-Date.now();
+  if(remaining>0)setTimeout(sync,remaining);
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pageshow',sync);
+})();
+</script>
 <style id="vv-temporary-notice-css">
 #vv-temporary-listener-notice{display:none}
 .recent-panel.vv-notice-active > .panel-heading,.recent-panel.vv-notice-active > #recentTracks{display:none!important}
