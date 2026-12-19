@@ -1411,6 +1411,27 @@ border-radius:0 0 16px 16px;
   box-shadow:0 0 25px #a855f7;
 }
 
+/* Gallery categories and captions — scoped to gallery only */
+#gallery .vv-gallery-category{margin-top:30px}
+#gallery .vv-gallery-category h2{margin:0;padding-bottom:10px;border-bottom:1px solid rgba(168,85,247,.35);color:#d8b4fe;font-size:1.35rem;line-height:1.3}
+#gallery .vv-gallery-category .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 15px;margin-top:16px;align-items:start}
+#gallery .vv-gallery-category--studios .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gallery .vv-gallery-category--special .gallery-grid{grid-template-columns:minmax(0,460px)}
+#gallery .vv-gallery-photo{margin:0;min-width:0}
+#gallery .vv-gallery-trigger{display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer;font:inherit}
+#gallery .vv-gallery-trigger:focus-visible{outline:2px solid #f0abfc;outline-offset:5px}
+#gallery .vv-gallery-trigger img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#0b0b10;box-sizing:border-box;transition:box-shadow .2s ease,transform .2s ease}
+#gallery .vv-gallery-trigger img:hover{transform:scale(1.025)}
+#gallery .vv-gallery-photo figcaption{margin:9px 2px 0;color:#d2c5e4;font-size:.87rem;line-height:1.5}
+#gallery .vv-gallery-note{margin:24px 0 0;color:#bba8cf;font-size:.82rem;text-align:center;line-height:1.5}
+@media(max-width:800px){
+  #gallery .vv-gallery-category .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  #gallery .vv-gallery-category--special .gallery-grid{grid-template-columns:minmax(0,460px)}
+}
+@media(max-width:400px){
+  #gallery .vv-gallery-category .gallery-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 /* 🔥 LIGHTBOX */
 #lightbox{
   position:fixed;
@@ -2941,36 +2962,204 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <div class="panel-box">
       <h1 style="text-align:center;"><span class="vv-i18n" data-pt="Galeria de Fotografias" data-en="Photo Gallery">Galeria de Fotografias</span></h1>
 
-      <div class="gallery-grid">
-        <img src="gallery-reuniao-equipa.webp" onclick="openLightbox(this.src)" alt="Reunião da equipa" data-alt-pt="Reunião da equipa" data-alt-en="Team meeting" loading="lazy" decoding="async">
-        <img src="gallery-pausa-cafe.webp" onclick="openLightbox(this.src)" alt="Pausa para café" data-alt-pt="Pausa para café" data-alt-en="Coffee break" loading="lazy" decoding="async">
-        <img src="gallery-preparacao-estudio.webp" onclick="openLightbox(this.src)" alt="Preparação no estúdio" data-alt-pt="Preparação no estúdio" data-alt-en="Studio preparations" loading="lazy" decoding="async">
-        <img src="gallery-bastidores-emissao.webp" onclick="openLightbox(this.src)" alt="Bastidores da emissão" data-alt-pt="Bastidores da emissão" data-alt-en="Behind the broadcast" loading="lazy" decoding="async">
-        <img src="gallery-partida-beto.webp" onclick="openLightbox(this.src)" alt="Uma partida ao Beto" data-alt-pt="Uma partida ao Beto" data-alt-en="A prank on Beto" loading="lazy" decoding="async">
-        <img src="gallery-conversa-regie.webp" onclick="openLightbox(this.src)" alt="Conversa na régie" data-alt-pt="Conversa na régie" data-alt-en="Control room chat" loading="lazy" decoding="async">
-        <img src="gallery-suzy-rui-michael.webp" onclick="openLightbox(this.src)" alt="Suzy, Rui e Michael" data-alt-pt="Suzy, Rui e Michael" data-alt-en="Suzy, Rui and Michael" loading="lazy" decoding="async">
-        <img src="gallery-festa-natal.webp" onclick="openLightbox(this.src)" alt="Festa de Natal da equipa" data-alt-pt="Festa de Natal da equipa" data-alt-en="Team Christmas party" loading="lazy" decoding="async">
-        <img src="gallery-rui-guitarra-imaginaria.webp" onclick="openLightbox(this.src)" alt="Rui e a guitarra imaginária" data-alt-pt="Rui e a guitarra imaginária" data-alt-en="Rui on air guitar" loading="lazy" decoding="async">
-        <img src="gallery-rui-noia-dueto.webp" onclick="openLightbox(this.src)" alt="Rui e Noia em dueto" data-alt-pt="Rui e Noia em dueto" data-alt-en="Rui and Noia's duet" loading="lazy" decoding="async">
-        <img src="gallery-michael-ursinho.webp" onclick="openLightbox(this.src)" alt="Michael e o ursinho" data-alt-pt="Michael e o ursinho" data-alt-en="Michael and the teddy bear" loading="lazy" decoding="async">
-        <img src="gallery-ricky-pastel-nata.webp" onclick="openLightbox(this.src)" alt="Ricky apanhado em flagrante" data-alt-pt="Ricky apanhado em flagrante" data-alt-en="Ricky caught in the act" loading="lazy" decoding="async">
-        <img src="gallery-entrevista-ursinho.webp" onclick="openLightbox(this.src)" alt="Entrevista ao ursinho" data-alt-pt="Entrevista ao ursinho" data-alt-en="Teddy bear interview" loading="lazy" decoding="async">
-        <img src="gallery-maestro-carlos.webp" onclick="openLightbox(this.src)" alt="O maestro Carlos" data-alt-pt="O maestro Carlos" data-alt-en="Carlos the conductor" loading="lazy" decoding="async">
-        <img src="gallery-danca-bastidores.webp" onclick="openLightbox(this.src)" alt="Dança nos bastidores" data-alt-pt="Dança nos bastidores" data-alt-en="Backstage dancing" loading="lazy" decoding="async">
-        <img src="gallery-1.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 1" data-alt-pt="Fotografia da galeria 1" data-alt-en="Gallery photo 1" loading="lazy" decoding="async">
-        <img src="gallery-2.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 2" data-alt-pt="Fotografia da galeria 2" data-alt-en="Gallery photo 2" loading="lazy" decoding="async">
-        <img src="gallery-3.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 3" data-alt-pt="Fotografia da galeria 3" data-alt-en="Gallery photo 3" loading="lazy" decoding="async">
-        <img src="gallery-4.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 4" data-alt-pt="Fotografia da galeria 4" data-alt-en="Gallery photo 4" loading="lazy" decoding="async">
-        <img src="gallery-5.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 5" data-alt-pt="Fotografia da galeria 5" data-alt-en="Gallery photo 5" loading="lazy" decoding="async">
-        <img src="gallery-6.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 6" data-alt-pt="Fotografia da galeria 6" data-alt-en="Gallery photo 6" loading="lazy" decoding="async">
-        <img src="gallery-7.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 7" data-alt-pt="Fotografia da galeria 7" data-alt-en="Gallery photo 7" loading="lazy" decoding="async">
-        <img src="gallery-8.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 8" data-alt-pt="Fotografia da galeria 8" data-alt-en="Gallery photo 8" loading="lazy" decoding="async">
-        <img src="gallery-9.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 9" data-alt-pt="Fotografia da galeria 9" data-alt-en="Gallery photo 9" loading="lazy" decoding="async">
-        <img src="gallery-10.png.webp" onclick="openLightbox(this.src)" alt="Fotografia da galeria 10" data-alt-pt="Fotografia da galeria 10" data-alt-en="Gallery photo 10" loading="lazy" decoding="async">
-        <img src="rui-freitas-estudio.webp" onclick="openLightbox(this.src)" alt="Rui Freitas em estúdio" data-alt-pt="Rui Freitas em estúdio" data-alt-en="Rui Freitas in the studio" loading="lazy" decoding="async">
-        <img src="michael-valenca-estudio.webp" onclick="openLightbox(this.src)" alt="Michael Valença em estúdio" data-alt-pt="Michael Valença em estúdio" data-alt-en="Michael Valença in the studio" loading="lazy" decoding="async">
-        <img src="ricky-sousa-estudio.webp" onclick="openLightbox(this.src)" alt="Ricky Sousa em estúdio" data-alt-pt="Ricky Sousa em estúdio" data-alt-en="Ricky Sousa in the studio" loading="lazy" decoding="async">
+      <div class="vv-gallery-category vv-gallery-category--studios" aria-labelledby="vv-gallery-studios">
+        <h2 id="vv-gallery-studios"><span class="vv-i18n" data-pt="Os nossos estúdios" data-en="Our studios">Os nossos estúdios</span></h2>
+        <div class="gallery-grid">
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-1.png.webp" alt="O estúdio principal, preparado para mais uma emissão." data-alt-pt="O estúdio principal, preparado para mais uma emissão." data-alt-en="The main studio, ready for another broadcast." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="O estúdio principal, preparado para mais uma emissão." data-en="The main studio, ready for another broadcast.">O estúdio principal, preparado para mais uma emissão.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-2.png.webp" alt="Uma vista da mesa de mistura e dos microfones." data-alt-pt="Uma vista da mesa de mistura e dos microfones." data-alt-en="A view of the mixing desk and microphones." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma vista da mesa de mistura e dos microfones." data-en="A view of the mixing desk and microphones.">Uma vista da mesa de mistura e dos microfones.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-3.png.webp" alt="Outro ângulo do estúdio, entre luzes e equipamentos." data-alt-pt="Outro ângulo do estúdio, entre luzes e equipamentos." data-alt-en="Another angle of the studio, with its lights and equipment." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Outro ângulo do estúdio, entre luzes e equipamentos." data-en="Another angle of the studio, with its lights and equipment.">Outro ângulo do estúdio, entre luzes e equipamentos.</span></figcaption>
+          </figure>
+        </div>
       </div>
+
+      <div class="vv-gallery-category vv-gallery-category--team" aria-labelledby="vv-gallery-team">
+        <h2 id="vv-gallery-team"><span class="vv-i18n" data-pt="A nossa equipa" data-en="Our team">A nossa equipa</span></h2>
+        <div class="gallery-grid">
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-4.png.webp" alt="A equipa reunida junto à mesa de emissão." data-alt-pt="A equipa reunida junto à mesa de emissão." data-alt-en="The team together by the broadcasting desk." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="A equipa reunida junto à mesa de emissão." data-en="The team together by the broadcasting desk.">A equipa reunida junto à mesa de emissão.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-5.png.webp" alt="Uma fotografia de grupo no estúdio da VelvetVerse." data-alt-pt="Uma fotografia de grupo no estúdio da VelvetVerse." data-alt-en="A group portrait in the VelvetVerse studio." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma fotografia de grupo no estúdio da VelvetVerse." data-en="A group portrait in the VelvetVerse studio.">Uma fotografia de grupo no estúdio da VelvetVerse.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-6.png.webp" alt="Noia prepara o Ritmo Latino junto à mesa de mistura." data-alt-pt="Noia prepara o Ritmo Latino junto à mesa de mistura." data-alt-en="Noia prepares Ritmo Latino at the mixing desk." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Noia prepara o Ritmo Latino junto à mesa de mistura." data-en="Noia prepares Ritmo Latino at the mixing desk.">Noia prepara o Ritmo Latino junto à mesa de mistura.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-7.png.webp" alt="Beto Sousa ao microfone, no Rock Sem Limites." data-alt-pt="Beto Sousa ao microfone, no Rock Sem Limites." data-alt-en="Beto Sousa at the microphone for Rock Sem Limites." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Beto Sousa ao microfone, no Rock Sem Limites." data-en="Beto Sousa at the microphone for Rock Sem Limites.">Beto Sousa ao microfone, no Rock Sem Limites.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-8.png.webp" alt="Carlos Moreira ao microfone de Corações &amp; Memórias." data-alt-pt="Carlos Moreira ao microfone de Corações &amp; Memórias." data-alt-en="Carlos Moreira at the microphone for Corações &amp; Memórias." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Carlos Moreira ao microfone de Corações &amp; Memórias." data-en="Carlos Moreira at the microphone for Corações &amp; Memórias.">Carlos Moreira ao microfone de Corações &amp; Memórias.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-9.png.webp" alt="Lara Ingrid de auscultadores, no Coração Brasileiro." data-alt-pt="Lara Ingrid de auscultadores, no Coração Brasileiro." data-alt-en="Lara Ingrid wearing headphones for Coração Brasileiro." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Lara Ingrid de auscultadores, no Coração Brasileiro." data-en="Lara Ingrid wearing headphones for Coração Brasileiro.">Lara Ingrid de auscultadores, no Coração Brasileiro.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-10.png.webp" alt="Suzy Mendes acena aos ouvintes do Alma Portuguesa." data-alt-pt="Suzy Mendes acena aos ouvintes do Alma Portuguesa." data-alt-en="Suzy Mendes waves to the listeners of Alma Portuguesa." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Suzy Mendes acena aos ouvintes do Alma Portuguesa." data-en="Suzy Mendes waves to the listeners of Alma Portuguesa.">Suzy Mendes acena aos ouvintes do Alma Portuguesa.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="rui-freitas-estudio.webp" alt="Rui Freitas na régie, pronto para a emissão." data-alt-pt="Rui Freitas na régie, pronto para a emissão." data-alt-en="Rui Freitas at the controls, ready to broadcast." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Rui Freitas na régie, pronto para a emissão." data-en="Rui Freitas at the controls, ready to broadcast.">Rui Freitas na régie, pronto para a emissão.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="michael-valenca-estudio.webp" alt="Michael Valença no ambiente de Arquivos do Inexplicável." data-alt-pt="Michael Valença no ambiente de Arquivos do Inexplicável." data-alt-en="Michael Valença in the atmosphere of Arquivos do Inexplicável." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Michael Valença no ambiente de Arquivos do Inexplicável." data-en="Michael Valença in the atmosphere of Arquivos do Inexplicável.">Michael Valença no ambiente de Arquivos do Inexplicável.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="ricky-sousa-estudio.webp" alt="Ricky Sousa aos comandos do estúdio." data-alt-pt="Ricky Sousa aos comandos do estúdio." data-alt-en="Ricky Sousa at the studio controls." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Ricky Sousa aos comandos do estúdio." data-en="Ricky Sousa at the studio controls.">Ricky Sousa aos comandos do estúdio.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vv-gallery-category vv-gallery-category--backstage" aria-labelledby="vv-gallery-backstage">
+        <h2 id="vv-gallery-backstage"><span class="vv-i18n" data-pt="Nos bastidores" data-en="Behind the scenes">Nos bastidores</span></h2>
+        <div class="gallery-grid">
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-reuniao-equipa.webp" alt="Ideias, computadores e conversa numa reunião da equipa." data-alt-pt="Ideias, computadores e conversa numa reunião da equipa." data-alt-en="Ideas, laptops and conversation at a team meeting." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Ideias, computadores e conversa numa reunião da equipa." data-en="Ideas, laptops and conversation at a team meeting.">Ideias, computadores e conversa numa reunião da equipa.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-pausa-cafe.webp" alt="Uma pausa para café entre programas." data-alt-pt="Uma pausa para café entre programas." data-alt-en="A coffee break between shows." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma pausa para café entre programas." data-en="A coffee break between shows.">Uma pausa para café entre programas.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-preparacao-estudio.webp" alt="Michael, Noia e Rui junto aos equipamentos de emissão." data-alt-pt="Michael, Noia e Rui junto aos equipamentos de emissão." data-alt-en="Michael, Noia and Rui by the broadcasting equipment." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Michael, Noia e Rui junto aos equipamentos de emissão." data-en="Michael, Noia and Rui by the broadcasting equipment.">Michael, Noia e Rui junto aos equipamentos de emissão.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-bastidores-emissao.webp" alt="Entre conversas na régie e uma emissão do outro lado do vidro." data-alt-pt="Entre conversas na régie e uma emissão do outro lado do vidro." data-alt-en="A chat in the control room while another show goes out behind the glass." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Entre conversas na régie e uma emissão do outro lado do vidro." data-en="A chat in the control room while another show goes out behind the glass.">Entre conversas na régie e uma emissão do outro lado do vidro.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-conversa-regie.webp" alt="Uma conversa animada junto à mesa de mistura." data-alt-pt="Uma conversa animada junto à mesa de mistura." data-alt-en="A lively conversation by the mixing desk." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma conversa animada junto à mesa de mistura." data-en="A lively conversation by the mixing desk.">Uma conversa animada junto à mesa de mistura.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-suzy-rui-michael.webp" alt="Três colegas partilham um momento de descontração no estúdio." data-alt-pt="Três colegas partilham um momento de descontração no estúdio." data-alt-en="Three colleagues share a relaxed moment in the studio." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Três colegas partilham um momento de descontração no estúdio." data-en="Three colleagues share a relaxed moment in the studio.">Três colegas partilham um momento de descontração no estúdio.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vv-gallery-category vv-gallery-category--fun" aria-labelledby="vv-gallery-fun">
+        <h2 id="vv-gallery-fun"><span class="vv-i18n" data-pt="Momentos divertidos" data-en="Fun moments">Momentos divertidos</span></h2>
+        <div class="gallery-grid">
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-partida-beto.webp" alt="Uma pequena partida, enquanto Beto está distraído com os papéis." data-alt-pt="Uma pequena partida, enquanto Beto está distraído com os papéis." data-alt-en="A little prank while Beto is distracted by his notes." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma pequena partida, enquanto Beto está distraído com os papéis." data-en="A little prank while Beto is distracted by his notes.">Uma pequena partida, enquanto Beto está distraído com os papéis.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-rui-guitarra-imaginaria.webp" alt="Rui Freitas com a sua guitarra imaginária — e um espetador do outro lado do vidro." data-alt-pt="Rui Freitas com a sua guitarra imaginária — e um espetador do outro lado do vidro." data-alt-en="Rui Freitas on air guitar, with a spectator behind the glass." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Rui Freitas com a sua guitarra imaginária — e um espetador do outro lado do vidro." data-en="Rui Freitas on air guitar, with a spectator behind the glass.">Rui Freitas com a sua guitarra imaginária — e um espetador do outro lado do vidro.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-rui-noia-dueto.webp" alt="Rui e Noia improvisam um dueto, com Ricky a rir na régie." data-alt-pt="Rui e Noia improvisam um dueto, com Ricky a rir na régie." data-alt-en="Rui and Noia improvise a duet, with Ricky laughing in the control room." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Rui e Noia improvisam um dueto, com Ricky a rir na régie." data-en="Rui and Noia improvise a duet, with Ricky laughing in the control room.">Rui e Noia improvisam um dueto, com Ricky a rir na régie.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-michael-ursinho.webp" alt="Michael e o ursinho conquistam os sorrisos da equipa." data-alt-pt="Michael e o ursinho conquistam os sorrisos da equipa." data-alt-en="Michael and the teddy bear bring smiles to the team." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Michael e o ursinho conquistam os sorrisos da equipa." data-en="Michael and the teddy bear bring smiles to the team.">Michael e o ursinho conquistam os sorrisos da equipa.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-ricky-pastel-nata.webp" alt="Ricky apanhado em flagrante com um pastel de nata." data-alt-pt="Ricky apanhado em flagrante com um pastel de nata." data-alt-en="Ricky caught in the act with a custard tart." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Ricky apanhado em flagrante com um pastel de nata." data-en="Ricky caught in the act with a custard tart.">Ricky apanhado em flagrante com um pastel de nata.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-entrevista-ursinho.webp" alt="O convidado mais silencioso da rádio: uma entrevista ao ursinho." data-alt-pt="O convidado mais silencioso da rádio: uma entrevista ao ursinho." data-alt-en="The radio station’s quietest guest: a teddy bear interview." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="O convidado mais silencioso da rádio: uma entrevista ao ursinho." data-en="The radio station’s quietest guest: a teddy bear interview.">O convidado mais silencioso da rádio: uma entrevista ao ursinho.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-maestro-carlos.webp" alt="Carlos assume o papel de maestro numa sessão bem-disposta." data-alt-pt="Carlos assume o papel de maestro numa sessão bem-disposta." data-alt-en="Carlos takes on the role of conductor in a light-hearted session." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Carlos assume o papel de maestro numa sessão bem-disposta." data-en="Carlos takes on the role of conductor in a light-hearted session.">Carlos assume o papel de maestro numa sessão bem-disposta.</span></figcaption>
+          </figure>
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-danca-bastidores.webp" alt="Uma dança improvisada atrás do vidro, enquanto Michael está ao microfone." data-alt-pt="Uma dança improvisada atrás do vidro, enquanto Michael está ao microfone." data-alt-en="An improvised dance behind the glass while Michael is at the microphone." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="Uma dança improvisada atrás do vidro, enquanto Michael está ao microfone." data-en="An improvised dance behind the glass while Michael is at the microphone.">Uma dança improvisada atrás do vidro, enquanto Michael está ao microfone.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vv-gallery-category vv-gallery-category--special" aria-labelledby="vv-gallery-special">
+        <h2 id="vv-gallery-special"><span class="vv-i18n" data-pt="Momentos especiais" data-en="Special moments">Momentos especiais</span></h2>
+        <div class="gallery-grid">
+          <figure class="vv-gallery-photo">
+            <button type="button" class="vv-gallery-trigger" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="gallery-festa-natal.webp" alt="A equipa reunida à mesa para celebrar o Natal." data-alt-pt="A equipa reunida à mesa para celebrar o Natal." data-alt-en="The team gathered around the table to celebrate Christmas." loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="vv-i18n" data-pt="A equipa reunida à mesa para celebrar o Natal." data-en="The team gathered around the table to celebrate Christmas.">A equipa reunida à mesa para celebrar o Natal.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="vv-gallery-note"><span class="vv-i18n" data-pt="A galeria inclui recriações digitais da equipa e dos momentos em estúdio." data-en="The gallery includes digital recreations of the team and studio moments.">A galeria inclui recriações digitais da equipa e dos momentos em estúdio.</span></p>
 
       <div id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>
