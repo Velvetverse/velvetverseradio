@@ -2642,27 +2642,51 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 <!-- Permanent announcements space. Christmas card expires on 26 Dec, Toronto time. -->
 <div id="vv-ad-default"><img src="logo.png.webp" alt="" width="166" height="166"><strong>VelvetVerse Radio</strong><span class="vv-i18n" data-pt="A música não pára" data-en="Music Never Stops">A música não pára</span></div>
 <style id="vv-christmas-card-css">
-#vv-christmas-card{display:none}
-.recent-panel.vv-christmas-active{padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.recent-panel.vv-christmas-active > .panel-heading,.recent-panel.vv-christmas-active > #recentTracks,.recent-panel.vv-christmas-active > #vvFavoritesList,.recent-panel.vv-christmas-active > #vvFavoritesToggle{display:none!important}
-.recent-panel.vv-christmas-active > #vv-christmas-card{display:block;width:100%;height:auto;object-fit:contain;border-radius:13px}
+#vv-ad-rotator{display:none;width:100%;aspect-ratio:3/2;position:relative;overflow:hidden;border-radius:13px}
+#vvAdSlot.vv-ad-active{padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#vvAdSlot.vv-ad-active>#vv-ad-rotator{display:block}
+#vvAdSlot.vv-ad-active>#vv-ad-default{display:none!important}
+#vvAdSlot.vv-notice-active>#vv-ad-rotator{display:none}
+#vv-ad-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease}
+#vv-ad-rotator img.vv-ad-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){#vv-ad-rotator img{transition:none}}
 </style>
-<img id="vv-christmas-card" data-src="VelvetVerse%20Radio%20-%20Feliz%20Natal.webp" width="1536" height="1024" alt="VelvetVerse Radio — Feliz Natal · Merry Christmas">
+<div id="vv-ad-rotator" role="region" aria-label="Anúncios / Announcements">
+  <img id="vv-christmas-card" data-src="VelvetVerse%20Radio%20-%20Feliz%20Natal.webp" width="1536" height="1024" alt="VelvetVerse Radio — Feliz Natal · Merry Christmas" aria-hidden="true">
+  <img id="vv-velvet-pulse-card" src="Velvet-Pulse-Melani-Tavares-Anuncio-2027.webp" width="1536" height="1024" alt="Velvet Pulse with Melani Tavares — Tuesdays, Thursdays, Saturdays, 7 to 10 AM Toronto. Coming January 2027. Terças, quintas e sábados, estreia em janeiro de 2027." aria-hidden="true">
+</div>
 <script id="vv-christmas-card-js">
 (function(){
-  const card=document.getElementById('vv-christmas-card');
-  const panel=card.parentElement;
+  const christmas=document.getElementById('vv-christmas-card');
+  const pulse=document.getElementById('vv-velvet-pulse-card');
+  const panel=document.getElementById('vvAdSlot');
   const expiry=Date.parse('2026-12-26T00:00:00-05:00');
-  function sync(){
-    const active=Date.now()<expiry;
-    if(active && !card.hasAttribute('src')) card.src=card.dataset.src;
-    panel.classList.toggle('vv-christmas-active',active);
+  const interval=10000;
+  let preferPulse=false;
+  const ready=img=>img.complete && img.naturalWidth>0;
+  function render(){
+    const christmasReady=Date.now()<expiry && ready(christmas);
+    const pulseReady=ready(pulse);
+    const visible=christmasReady && (!preferPulse || !pulseReady)?christmas:pulseReady?pulse:null;
+    panel.classList.toggle('vv-ad-active',!!visible);
+    [christmas,pulse].forEach(img=>{
+      img.classList.toggle('vv-ad-visible',img===visible);
+      img.setAttribute('aria-hidden',String(img!==visible));
+    });
   }
-  sync();
+  function tick(){
+    if(Date.now()<expiry && ready(christmas) && ready(pulse))preferPulse=!preferPulse;
+    else preferPulse=Date.now()>=expiry;
+    render();
+  }
+  [christmas,pulse].forEach(img=>{img.addEventListener('load',render);img.addEventListener('error',render);});
+  if(Date.now()<expiry)christmas.src=christmas.dataset.src;
+  render();
+  setInterval(tick,interval);
   const remaining=expiry-Date.now();
-  if(remaining>0)setTimeout(sync,remaining);
-  document.addEventListener('visibilitychange',sync);
-  window.addEventListener('pageshow',sync);
+  if(remaining>0)setTimeout(render,remaining);
+  document.addEventListener('visibilitychange',render);
+  window.addEventListener('pageshow',render);
 })();
 </script>
 <style id="vv-temporary-notice-css">
