@@ -1,37 +1,37 @@
 {
-  "edition_date": "2026-12-18",
+  "edition_date": "2026-12-25",
   "type": "VelvetVerse Radio editorial selection",
   "voting_enabled": false,
   "songs": [
     {
       "rank": 1,
-      "title": "Desde Que Te Tengo",
-      "artist": "Carín León",
-      "id": "6763670998"
+      "title": "Feliz Navidad",
+      "artist": "José Feliciano",
+      "id": "263979196"
     },
     {
       "rank": 2,
-      "title": "Nieve en Verano",
-      "artist": "Manny Cruz & Juan Luis Guerra",
-      "id": "6795173387"
+      "title": "El Burrito Sabanero (Remix 2026)",
+      "artist": "David Bisbal",
+      "id": "6828635608"
     },
     {
       "rank": 3,
-      "title": "Cuando Se Haga De Noche",
-      "artist": "Intocable",
-      "id": "6807921377"
+      "title": "Más Allá",
+      "artist": "Gloria Estefan",
+      "id": "925843665"
     },
     {
       "rank": 4,
-      "title": "Pa' Él",
-      "artist": "Los Ángeles Azules & TINI",
-      "id": "6797863582"
+      "title": "Aires de Navidad",
+      "artist": "Willie Colón, Héctor Lavoe & Yomo Toro",
+      "id": "1464278163"
     },
     {
       "rank": 5,
-      "title": "Todo Pasa Por Algo",
-      "artist": "Banda El Recodo de Cruz Lizárraga",
-      "id": "6820191821"
+      "title": "Santa Claus Llegó a la Ciudad",
+      "artist": "Luis Miguel",
+      "id": "407675517"
     }
   ]
 }

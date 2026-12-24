@@ -120,3 +120,7 @@
 5. **Verificação Top 5:** confirmar, quando ocorrer, uma execução real da atualização automática do Shazam em GitHub Actions. A edição inicial foi publicada e os leitores e a votação foram vistos no site, mas uma atualização automática subsequente ainda não foi comprovada.
 
 **Já concluídos; não voltar a colocar como pendentes:** Backstage Legends dedicado a Rui Veloso; Um Futuro Próximo episódios 3 e 4; Brasil de Norte a Sul episódio 5; ajustes anteriores ao site/leitores.
+
+## 23/12/2026 — Especial de Natal de 25 de dezembro (EP10)
+
+Atualizámos a seleção editorial em `top5-latino/edicao-atual.json` com as cinco faixas do guião do Noia. Confirmámos os identificadores da Apple Music, incluindo o Remix 2026 de David Bisbal no segundo lugar. Mantivemos o formato dos leitores e a votação desativada.
