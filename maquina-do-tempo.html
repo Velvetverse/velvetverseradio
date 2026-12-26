@@ -129,21 +129,32 @@ function render(){
  $('scale').replaceChildren(...data.map((_,k)=>{let el=document.createElement('button');el.textContent=1947+k;el.onclick=()=>setYear(k);el.classList.toggle('on',k===i);return el}));
  $('deck').classList.toggle('j',i>=3);$('badge').innerHTML='<small>'+(i<3?T('GRAMOFONE','GRAMOPHONE'):'JUKEBOX')+'</small>'+year();
  write('year',year());write('heading',T('TOP 3  •  ESTADOS UNIDOS','TOP 3  •  UNITED STATES'));
- $('list').replaceChildren(...keys.map((el,k)=>{let [song,artist]=data[i][k].split('|');el.setAttribute('aria-label',song);el.classList.toggle('lit',k===n);let row=document.createElement('button');row.className='row'+(k===n?' on':'');row.innerHTML='<b>0'+(k+1)+'</b><span><strong>'+song+'</strong><small>'+artist+'</small></span><i>'+(local.has(year()+'-'+(k+1))?'✓':'＋')+'</i>';row.onclick=()=>pick(k);return row}));
+ $('list').replaceChildren(...keys.map((el,k)=>{let [song,artist]=data[i][k].split('|');el.setAttribute('aria-label',song);el.classList.toggle('lit',k===n);let row=document.createElement('button');row.className='row'+(k===n?' on':'');row.innerHTML='<b>0'+(k+1)+'</b><span><strong>'+song+'</strong><small>'+artist+'</small></span><i>'+(local.has(year()+'-'+(k+1))?'✓':'▶')+'</i>';row.onclick=()=>pick(k);return row}));
  write('load',T('Escolher áudio','Choose audio')+' 0'+(n+1));write('batch',T('Vários ficheiros','Multiple files'));$('seek').setAttribute('aria-label',T('Posição','Seek'));
  write('about',T('Mais sobre ','More about ')+year());write('reset',T('↶ Nova viagem','↶ New journey'));write('close',T('Fechar','Close'));
  let names=en?['Events','Cinema','Trivia']:['Acontecimentos','Cinema','Curiosidades'];
  let paths=['M3 5h15v15H5a2 2 0 0 1-2-2z M18 8h3v10q0 2-3 2M6 9h9M6 13h3M12 13h3M6 16h9','M3 10h18v11H3z M3 10l-1-5 18-3 1 5z M6 5l3 4m3-5 3 4M10 13v5l5-2.5z','M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M9 20h6M11 23h2M12 17v-6l-2-2m2 2 2-2'];
  $('cards').replaceChildren(...names.map((name,k)=>{let el=document.createElement('button');el.className='card';el.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="'+paths[k]+'"/></svg><strong>'+name+'</strong><span>→</span>';el.onclick=()=>{write('subject',name+' · '+year());$('facts').replaceChildren(...data[i].slice(3+k*3,6+k*3).map(s=>{let li=document.createElement('li'),a=s.split('|');li.textContent=en&&a[1]?a[1]:a[0];return li}));$('popup').showModal()};return el}));
- $('note').innerHTML=T('Vendas anuais nos EUA','US annual sales')+' · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Billboard_year-end_top_'+(year()<1949?'':year()===1956?'50_':'30_')+'singles_of_'+year()+'">Billboard '+year()+'</a> &nbsp;·&nbsp; '+T('Áudio local, sem envio de ficheiros.','Local audio. No files uploaded.');
+ $('note').innerHTML=T('Vendas anuais nos EUA','US annual sales')+' · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Billboard_year-end_top_'+(year()<1949?'':year()===1956?'50_':'30_')+'singles_of_'+year()+'">Billboard '+year()+'</a> &nbsp;·&nbsp; '+T('Os ficheiros locais ficam no teu dispositivo.','Local files stay on your device.');
  statusText();sync()
 }
-function statusText(){write('help',local.get(key())?.name||T('Para ouvir, escolhe um ficheiro do teu dispositivo.','To listen, choose a file from your device.'))}
-function unload(){token++;audio.pause();const old=audio.getAttribute('src');audio.removeAttribute('src');audio.load();if(old)URL.revokeObjectURL(old);$('seek').value=0;write('time','0:00');write('duration','0:00')}
-function attach(play){unload();const f=local.get(key());if(!f)return;audio.src=URL.createObjectURL(f);if(play)listen()}
-function listen(){const id=token;audio.play().catch(()=>{if(id===token)write('help',T('Tenta outro ficheiro ou carrega em Play.','Try another file or press Play.'))})}
-function toggle(){if(!local.has(key()))$('file').click();else if(audio.paused)listen();else audio.pause()}
-function pick(k){if(n===k){toggle();return}n=k;attach(true);render();if(!local.has(key()))$('file').click()}
+function statusText(){write('help',local.get(key())?.name||T('Escolhe uma música ou carrega em ▶.','Choose a song or press ▶.'))}
+function unload(){token++;audio.pause();const old=audio.getAttribute('src');audio.removeAttribute('src');audio.load();if(old?.startsWith('blob:'))URL.revokeObjectURL(old);$('seek').value=0;write('time','0:00');write('duration','0:00')}
+function remoteTrack(){return 'https://podcasts.velvetverseradio.com/maquina-do-tempo/'+year()+'/0'+(n+1)+'.mp3'}
+function attach(play){
+ unload();const f=local.get(key());
+ if(f)audio.src=URL.createObjectURL(f);
+ else if(play)audio.src=remoteTrack();
+ if(play)listen()
+}
+function failed(){
+ if(!audio.getAttribute('src'))return;
+ write('help',local.has(key())?T('Escolhe outro ficheiro de áudio.','Choose another audio file.'):T('Faixa indisponível. Tenta novamente ou escolhe um ficheiro local.','Track unavailable. Try again or choose a local file.'));
+ sync()
+}
+function listen(){const id=token;statusText();audio.play().catch(e=>{if(id===token&&e.name!=='AbortError')failed()})}
+function toggle(){if(!audio.getAttribute('src')||audio.error)attach(true);else if(audio.paused)listen();else audio.pause()}
+function pick(k){if(n===k){toggle();return}n=k;attach(true);render()}
 $('load').onclick=()=>$('file').click();$('file').onchange=e=>{let f=e.target.files[0];if(!f)return;local.set(key(),f);e.target.value='';attach(true);render()};
 $('batch').onclick=()=>{write('help',T('Usa nomes como 1947-01 Near You.mp3','Use names like 1947-01 Near You.mp3'));$('files').click()};
 $('files').onchange=e=>{let total=0,seen=new Set();for(let f of e.target.files){let m=f.name.match(/^(194[789]|195[0-6])\s*[-_. ]+\s*0?([123])(?:[^0-9]|$)/);if(!m)continue;let id=m[1]+'-'+m[2];if(seen.has(id))continue;seen.add(id);local.set(id,f);total++}
@@ -151,7 +162,7 @@ if(seen.has(key()))attach(false);render();write('help',total+' / '+e.target.file
 function sync(){let s=!audio.paused;write('play',s?'Ⅱ':'');write('play2',s?'Ⅱ':'▶');$('play').classList.toggle('active',s);for(let id of ['play','play2'])$(id).setAttribute('aria-label',s?T('Pausa','Pause'):T('Ouvir','Play'))}
 const clock=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
 audio.ontimeupdate=audio.onloadedmetadata=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){write('time',clock(audio.currentTime));write('duration',clock(audio.duration));$('seek').value=1000*audio.currentTime/audio.duration}};
-audio.onplay=audio.onpause=audio.onended=sync;audio.onerror=()=>{if(audio.getAttribute('src'))write('help',T('Formato incompatível. Escolhe outro áudio.','Unsupported format. Choose another file.'))};
+audio.onplay=audio.onpause=audio.onended=sync;audio.onerror=failed;
 $('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*e.target.value/1000};
 audio.volume=.75;for(let id of ['vol','volume'])$(id).oninput=e=>{audio.volume=e.target.value/100;$('vol').value=$('volume').value=e.target.value};
 $('sound').onclick=()=>{sound=!sound;render()};
