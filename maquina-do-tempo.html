@@ -147,6 +147,16 @@ data.push(["Shadow Dancing|Andy Gibb","Night Fever|Bee Gees","Kiss You All Over|
 ["Careless Whisper|Wham! featuring George Michael","Like a Virgin|Madonna","I Want to Know What Love Is|Foreigner"],
 ["That's What Friends Are For|Dionne & Friends","Say You, Say Me|Lionel Richie","I Miss You|Klymaxx"],
 ["Walk Like an Egyptian|The Bangles","Alone|Heart","Shake You Down|Gregory Abbott"]);
+data.push(["Faith|George Michael","Need You Tonight|INXS","Got My Mind Set on You|George Harrison"],
+["Look Away|Chicago","My Prerogative|Bobby Brown","Every Rose Has Its Thorn|Poison"],
+["Hold On|Wilson Phillips","It Must Have Been Love|Roxette","Nothing Compares 2 U|Sinéad O'Connor"],
+["(Everything I Do) I Do It for You|Bryan Adams","I Wanna Sex You Up|Color Me Badd","Gonna Make You Sweat (Everybody Dance Now)|C+C Music Factory"],
+["End of the Road|Boyz II Men","Baby Got Back|Sir Mix-a-Lot","Jump|Kris Kross"],
+["I Will Always Love You|Whitney Houston","Whoomp! (There It Is)|Tag Team","(I Can't Help) Falling in Love with You|UB40"],
+["The Sign|Ace of Base","I Swear|All-4-One","I'll Make Love to You|Boyz II Men"],
+["Gangsta's Paradise|Coolio feat. L.V.","Waterfalls|TLC","Kiss from a Rose|Seal"],
+["Macarena (Bayside Boys Mix)|Los del Río","One Sweet Day|Mariah Carey & Boyz II Men","Because You Loved Me|Céline Dion"],
+["Candle in the Wind 1997|Elton John","Foolish Games|Jewel","I'll Be Missing You|Puff Daddy & Faith Evans feat. 112"]);
 while(data.length<81)data.push(["","",""]);
 const $=id=>document.getElementById(id),audio=$('audio'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),keys=[...document.querySelectorAll('.key')],local=new Map();
 let en=false,i=0,n=0,state='dock',sound=true,ctx,noise,start=0,last=0,angle=0,speed=0,token=0;
