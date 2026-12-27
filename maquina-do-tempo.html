@@ -157,6 +157,16 @@ data.push(["Faith|George Michael","Need You Tonight|INXS","Got My Mind Set on Yo
 ["Gangsta's Paradise|Coolio feat. L.V.","Waterfalls|TLC","Kiss from a Rose|Seal"],
 ["Macarena (Bayside Boys Mix)|Los del Río","One Sweet Day|Mariah Carey & Boyz II Men","Because You Loved Me|Céline Dion"],
 ["Candle in the Wind 1997|Elton John","Foolish Games|Jewel","I'll Be Missing You|Puff Daddy & Faith Evans feat. 112"]);
+data.push(["Too Close|Next","The Boy Is Mine|Brandy & Monica","You're Still the One|Shania Twain"],
+["Believe|Cher","No Scrubs|TLC","Angel of Mine|Monica"],
+["Breathe|Faith Hill","Smooth|Santana feat. Rob Thomas","I Wanna Know|Joe"],
+["Hanging by a Moment|Lifehouse","Fallin'|Alicia Keys","All for You|Janet Jackson"],
+["How You Remind Me|Nickelback","Foolish|Ashanti","Hot in Herre|Nelly"],
+["In da Club|50 Cent","Ignition (Remix)|R. Kelly","Get Busy|Sean Paul"],
+["Yeah!|Usher feat. Lil Jon & Ludacris","If I Ain't Got You|Alicia Keys","This Love|Maroon 5"],
+["We Belong Together|Mariah Carey","Hollaback Girl|Gwen Stefani","Let Me Love You|Mario"],
+["Bad Day|Daniel Powter","Temperature|Sean Paul","Promiscuous|Nelly Furtado feat. Timbaland"],
+["Irreplaceable|Beyoncé","Umbrella|Rihanna feat. Jay-Z","The Sweet Escape|Gwen Stefani feat. Akon"]);
 while(data.length<81)data.push(["","",""]);
 const $=id=>document.getElementById(id),audio=$('audio'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),keys=[...document.querySelectorAll('.key')],local=new Map();
 let en=false,i=0,n=0,state='dock',sound=true,ctx,noise,start=0,last=0,angle=0,speed=0,token=0;
