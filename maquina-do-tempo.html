@@ -167,6 +167,16 @@ data.push(["Too Close|Next","The Boy Is Mine|Brandy & Monica","You're Still the 
 ["We Belong Together|Mariah Carey","Hollaback Girl|Gwen Stefani","Let Me Love You|Mario"],
 ["Bad Day|Daniel Powter","Temperature|Sean Paul","Promiscuous|Nelly Furtado feat. Timbaland"],
 ["Irreplaceable|Beyoncé","Umbrella|Rihanna feat. Jay-Z","The Sweet Escape|Gwen Stefani feat. Akon"]);
+data.push(["Low|Flo Rida feat. T-Pain","Bleeding Love|Leona Lewis","No One|Alicia Keys"],
+["Boom Boom Pow|The Black Eyed Peas","Poker Face|Lady Gaga","Right Round|Flo Rida"],
+["TiK ToK|Kesha","Need You Now|Lady Antebellum","Hey, Soul Sister|Train"],
+["Rolling in the Deep|Adele","Party Rock Anthem|LMFAO feat. Lauren Bennett & GoonRock","Firework|Katy Perry"],
+["Somebody That I Used to Know|Gotye feat. Kimbra","Call Me Maybe|Carly Rae Jepsen","We Are Young|fun. feat. Janelle Monáe"],
+["Thrift Shop|Macklemore & Ryan Lewis feat. Wanz","Blurred Lines|Robin Thicke feat. T.I. & Pharrell Williams","Radioactive|Imagine Dragons"],
+["Happy|Pharrell Williams","Dark Horse|Katy Perry feat. Juicy J","All of Me|John Legend"],
+["Uptown Funk|Mark Ronson feat. Bruno Mars","Thinking Out Loud|Ed Sheeran","See You Again|Wiz Khalifa feat. Charlie Puth"],
+["Love Yourself|Justin Bieber","One Dance|Drake feat. Wizkid & Kyla","Work|Rihanna feat. Drake"],
+["Shape of You|Ed Sheeran","Despacito|Luis Fonsi & Daddy Yankee feat. Justin Bieber","That's What I Like|Bruno Mars"]);
 while(data.length<81)data.push(["","",""]);
 const $=id=>document.getElementById(id),audio=$('audio'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),keys=[...document.querySelectorAll('.key')],local=new Map();
 let en=false,i=0,n=0,state='dock',sound=true,ctx,noise,start=0,last=0,angle=0,speed=0,token=0;
