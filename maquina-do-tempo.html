@@ -137,6 +137,16 @@ data.push(["To Sir with Love|Lulu","The Letter|The Box Tops","Ode to Billie Joe|
 ["Love Will Keep Us Together|Captain & Tennille","Rhinestone Cowboy|Glen Campbell","Philadelphia Freedom|Elton John"],
 ["Silly Love Songs|Wings","Don't Go Breaking My Heart|Elton John & Kiki Dee","Disco Lady|Johnnie Taylor"],
 ["Tonight's the Night (Gonna Be Alright)|Rod Stewart","I Just Want to Be Your Everything|Andy Gibb","Best of My Love|The Emotions"]);
+data.push(["Shadow Dancing|Andy Gibb","Night Fever|Bee Gees","Kiss You All Over|Exile"],
+["My Sharona|The Knack","Bad Girls|Donna Summer","Le Freak|Chic"],
+["Call Me|Blondie","Another Brick in the Wall (Part 2)|Pink Floyd","Magic|Olivia Newton-John"],
+["Bette Davis Eyes|Kim Carnes","Endless Love|Diana Ross & Lionel Richie","Lady|Kenny Rogers"],
+["Physical|Olivia Newton-John","Eye of the Tiger|Survivor","I Love Rock 'n' Roll|Joan Jett & The Blackhearts"],
+["Every Breath You Take|The Police","Billie Jean|Michael Jackson","Flashdance... What a Feeling|Irene Cara"],
+["When Doves Cry|Prince","What's Love Got to Do with It|Tina Turner","Say Say Say|Paul McCartney & Michael Jackson"],
+["Careless Whisper|Wham! featuring George Michael","Like a Virgin|Madonna","I Want to Know What Love Is|Foreigner"],
+["That's What Friends Are For|Dionne & Friends","Say You, Say Me|Lionel Richie","I Miss You|Klymaxx"],
+["Walk Like an Egyptian|The Bangles","Alone|Heart","Shake You Down|Gregory Abbott"]);
 while(data.length<81)data.push(["","",""]);
 const $=id=>document.getElementById(id),audio=$('audio'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),keys=[...document.querySelectorAll('.key')],local=new Map();
 let en=false,i=0,n=0,state='dock',sound=true,ctx,noise,start=0,last=0,angle=0,speed=0,token=0;
