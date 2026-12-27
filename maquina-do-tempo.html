@@ -262,7 +262,7 @@ function render(){
  let names=en?['Events','Cinema','Trivia']:['Acontecimentos','Cinema','Curiosidades'];
  let paths=['M3 5h15v15H5a2 2 0 0 1-2-2z M18 8h3v10q0 2-3 2M6 9h9M6 13h3M12 13h3M6 16h9','M3 10h18v11H3z M3 10l-1-5 18-3 1 5z M6 5l3 4m3-5 3 4M10 13v5l5-2.5z','M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M9 20h6M11 23h2M12 17v-6l-2-2m2 2 2-2'];
  $('cards').replaceChildren(...names.map((name,k)=>{let el=document.createElement('button');el.className='card';el.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="'+paths[k]+'"/></svg><strong>'+name+'</strong><span>→</span>';el.onclick=()=>{write('subject',name+' · '+year());$('facts').replaceChildren(...(data[i].length>3?data[i].slice(3+k*3,6+k*3):['Em preparação.|Coming soon.']).map(s=>{let li=document.createElement('li'),a=s.split('|');li.textContent=en&&a[1]?a[1]:a[0];return li}));renderHistoryPhoto(k);$('popup').showModal()};return el}));
- $('note').innerHTML=T('Vendas anuais nos EUA','US annual sales')+' · <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Billboard_year-end_top_'+(year()<1949?'':year()===1956?'50_':'30_')+'singles_of_'+year()+'">Billboard '+year()+'</a> &nbsp;·&nbsp; '+T('Os ficheiros locais ficam no teu dispositivo.','Local files stay on your device.');
+ $('note').replaceChildren();$('note').style.display='none';
  statusText();sync()
 }
 function statusText(){if(!data[i][n]&&!local.has(key())){write('help',T('Ano em preparação.','Year coming soon.'));return}write('help',local.get(key())?.name||T('Escolhe uma música ou carrega em ▶.','Choose a song or press ▶.'))}
