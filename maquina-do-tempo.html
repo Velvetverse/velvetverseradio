@@ -203,23 +203,47 @@ $('choose').onchange=()=>setYear(+$('choose').value);
 function step(d){setYear(i+d)}
 function setYear(k){if(k<0||k>=data.length||k===i)return;unload();arrival=performance.now()/1000;contact=0;i=k;n=0;render();if(state==='home')attach(false)}
 function language(v){en=v;document.documentElement.lang=en?'en':'pt';render()}
-const historyPhotos=[[1947,0,"Chalmers Goodlin.jpg","0/0f",0,"Chalmers Goodlin junto ao Bell X-1 n.º 2, Junho de 1947.","Chalmers Goodlin beside Bell X-1 No. 2, June 1947.","NACA/NASA","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/"],[1947,1,"Debbie Reynolds Auction - Edmund Gwen \"Kris Kringle\" Santa Claus outfit from \"Miracle on 34th Street\" (5851596795).jpg","5/56",0,"Traje de Kris Kringle em Miracle on 34th Street (1947), fotografado em 2011.","Kris Kringle costume from Miracle on 34th Street (1947), photographed in 2011.","pop culture geek","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/"],[1947,2,"Polaroid Land Camera.jpg","a/ac",960,"Câmara Polaroid Land, da família de câmaras instantâneas desenvolvida após a demonstração de 1947.","A Polaroid Land camera, from the instant-camera family developed after the 1947 demonstration.","Sammlung der Medien und Wissenschaft","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],[1948,0,"60thtcg-c54-berlinairlift-1948.jpg","6/6c",0,"Aviões C-54 durante a ponte aérea de Berlim, em 1948.","C-54 aircraft during the Berlin Airlift in 1948.","US Air Force / National Archives","PD-USGov",""],[1957,2,"FIAT 500 1957.jpg","0/02",960,"Fiat 500, modelo lançado em 1957, numa exposição automóvel em 2006.","Fiat 500, introduced in 1957, at a car exhibition in 2006.","Stefano Mecchia","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/"],[1969,0,"Apollo11-Aldrin-Ausstieg.jpg","9/95",0,"Buzz Aldrin a descer do módulo lunar da Apollo 11.","Buzz Aldrin descending from the Apollo 11 lunar module.","NASA","PD-USGov",""],[1981,2,"IBM PC 1981 makffm.jpg","d/dc",960,"IBM Personal Computer de 1981, fotografado num museu em 2011.","1981 IBM Personal Computer, photographed in a museum in 2011.","FA2010","Public domain",""],[1989,0,"BerlinMauer1989-1.jpg","f/fa",960,"O Muro de Berlim em Dezembro de 1989.","The Berlin Wall in December 1989.","Joergsam","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],[2003,1,"Peter Jackson01.jpg","e/e0",0,"Peter Jackson na estreia mundial de The Lord of the Rings: The Return of the King, em Wellington.","Peter Jackson at the world premiere of The Lord of the Rings: The Return of the King in Wellington.","Stefan Servos","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],[2007,2,"IPhone.jpg","d/dc",960,"O iPhone original, fotografado em 2007.","The original iPhone, photographed in 2007.","Aido2002","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"]];
-function renderHistoryPhoto(k){
- const host=$('historyPhoto');host.replaceChildren();host.hidden=true;
- const photo=historyPhotos.find(p=>p[0]===year()&&p[1]===k);if(!photo)return;
- const [, ,file,hash,width,pt,english,author,license,licenseURL]=photo;
- const name=encodeURIComponent(file.replace(/ /g,'_'));
- const base='https://upload.wikimedia.org/wikipedia/commons/';
- const original=base+hash+'/'+name;
- const source='https://commons.wikimedia.org/wiki/File:'+name;
+let photoRequest=0;
+const photoCache=new Map();
+async function renderHistoryPhoto(k){
+ const request=++photoRequest,host=$('historyPhoto'),y=year(),english=en;
+ host.replaceChildren();host.hidden=true;
+ if(y>2026||data[i].length<12)return;
+ const facts=data[i].slice(3+k*3,6+k*3);
+ host.hidden=false;
+ const status=document.createElement('small');status.textContent=english?'Searching the photo archive…':'A procurar no arquivo fotográfico…';host.append(status);
+ const key=y+'-'+k;
+ const clean=v=>{const d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim()};
+ const queries=facts.map(f=>{const parts=f.split('|');return (parts[1]||parts[0]).replace(/\.$/,'')});
+ try{
+ let result=photoCache.get(key);
+ if(!result){
+ for(const q of queries){
+ const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:'"'+q.replace(/"/g,'')+'" filetype:bitmap',gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'640',iiextmetadatafilter:'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions',format:'json',formatversion:'2',origin:'*'});
+ if(k!==1)params.set('gsrsearch',q.replace(/\b(the|a|an|in|of|to|is|are|becomes|begins|opens|launches|introduces)\b/gi,' ').trim()+' filetype:bitmap');
+ else params.set('gsrsearch','"'+q.replace(/"/g,'')+'" '+y+' filetype:bitmap');
+ const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(9000)});
+ if(!response.ok)continue;
+ const json=await response.json();
+ const pages=(json.query?.pages||[]).sort((a,b)=>(a.index||0)-(b.index||0));
+ for(const page of pages){const info=page.imageinfo?.[0],m=info?.extmetadata||{},license=clean(m.LicenseShortName?.value),author=clean(m.Artist?.value);
+ if(!info?.thumburl||!author||!/^image\/(jpeg|png|webp)$/.test(info.mime||'')||! /^(CC BY(?:-SA)? [234](?:\.\d)?|CC0|Public domain|PD[- ])/i.test(license)||clean(m.Restrictions?.value))continue;
+ result={info,license,author,title:clean(m.ObjectName?.value)||page.title.replace(/^File:/,''),licenseURL:m.LicenseUrl?.value||''};break;}
+ if(result)break;
+ }
+ if(result)photoCache.set(key,result);
+ }
+ if(request!==photoRequest)return;
+ host.replaceChildren();
+ if(!result){host.hidden=true;return;}
  const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption'),credit=document.createElement('small'),link=document.createElement('a');
- img.alt=en?english:pt;img.decoding='async';img.referrerPolicy='no-referrer';
- img.onerror=()=>{if(img.src!==original){img.src=original}else{img.remove();}};
- img.src=width?base+'thumb/'+hash+'/'+name+'/'+width+'px-'+name:original;
- caption.textContent=img.alt;link.href=source;link.target='_blank';link.rel='noopener noreferrer';link.textContent=author+' / Wikimedia Commons';
+ img.alt=result.title;img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{if(request===photoRequest)host.hidden=true};img.src=result.info.thumburl;
+ caption.textContent=(english?'Archive image · ':'Imagem de arquivo · ')+result.title;
+ link.href=result.info.descriptionurl;link.target='_blank';link.rel='noopener noreferrer';link.textContent=result.author+' / Wikimedia Commons';
  credit.append(link,document.createTextNode(' · '));
- if(licenseURL){const a=document.createElement('a');a.href=licenseURL;a.target='_blank';a.rel='noopener noreferrer';a.textContent=license;credit.append(a)}else credit.append(document.createTextNode(license));
- caption.append(credit);figure.append(img,caption);host.append(figure);host.hidden=false;
+ if(/^https:\/\//.test(result.licenseURL)){const l=document.createElement('a');l.href=result.licenseURL;l.target='_blank';l.rel='noopener noreferrer';l.textContent=result.license;credit.append(l)}else credit.append(document.createTextNode(result.license));
+ caption.append(credit);figure.append(img,caption);host.append(figure);
+ }catch(e){if(request===photoRequest){host.replaceChildren();host.hidden=true}}
 }
 function render(){
  $('choose').value=i;$('digits').innerHTML=[...String(year())].map(x=>'<b>'+x+'</b>').join('');
