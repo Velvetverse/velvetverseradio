@@ -124,6 +124,17 @@ const data=[
 ["I Want to Hold Your Hand|The Beatles","She Loves You|The Beatles","Hello, Dolly!|Louis Armstrong"],
 ["Wooly Bully|Sam the Sham & The Pharaohs","I Can't Help Myself (Sugar Pie, Honey Bunch)|Four Tops","(I Can't Get No) Satisfaction|The Rolling Stones"],
 ["The Ballad of the Green Berets|Staff Sgt. Barry Sadler","Cherish|The Association","(You're My) Soul and Inspiration|The Righteous Brothers"]];
+data.push(["To Sir with Love|Lulu","The Letter|The Box Tops","Ode to Billie Joe|Bobbie Gentry"],
+["Hey Jude|The Beatles","Love Is Blue|Paul Mauriat","Honey|Bobby Goldsboro"],
+["Sugar, Sugar|The Archies","Aquarius/Let the Sunshine In|The 5th Dimension","I Can't Get Next to You|The Temptations"],
+["Bridge over Troubled Water|Simon & Garfunkel","(They Long to Be) Close to You|The Carpenters","American Woman|The Guess Who"],
+["Joy to the World|Three Dog Night","Maggie May|Rod Stewart","It's Too Late|Carole King"],
+["The First Time Ever I Saw Your Face|Roberta Flack","Alone Again (Naturally)|Gilbert O'Sullivan","American Pie|Don McLean"],
+["Tie a Yellow Ribbon Round the Ole Oak Tree|Tony Orlando & Dawn","Bad, Bad Leroy Brown|Jim Croce","Killing Me Softly with His Song|Roberta Flack"],
+["The Way We Were|Barbra Streisand","Seasons in the Sun|Terry Jacks","Love's Theme|Love Unlimited Orchestra"],
+["Love Will Keep Us Together|Captain & Tennille","Rhinestone Cowboy|Glen Campbell","Philadelphia Freedom|Elton John"],
+["Silly Love Songs|Wings","Don't Go Breaking My Heart|Elton John & Kiki Dee","Disco Lady|Johnnie Taylor"],
+["Tonight's the Night (Gonna Be Alright)|Rod Stewart","I Just Want to Be Your Everything|Andy Gibb","Best of My Love|The Emotions"]);
 while(data.length<81)data.push(["","",""]);
 const $=id=>document.getElementById(id),audio=$('audio'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),keys=[...document.querySelectorAll('.key')],local=new Map();
 let en=false,i=0,n=0,state='dock',sound=true,ctx,noise,start=0,last=0,angle=0,speed=0,token=0;
