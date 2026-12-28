@@ -2676,39 +2676,19 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 <div id="vv-ad-rotator" role="region" aria-label="Anúncios / Announcements">
   <img id="vv-christmas-card" data-src="VelvetVerse%20Radio%20-%20Feliz%20Natal.webp" width="1536" height="1024" alt="VelvetVerse Radio — Feliz Natal · Merry Christmas" aria-hidden="true">
   <img id="vv-velvet-pulse-card" src="Velvet-Pulse-Melani-Tavares-Anuncio-2027.webp" width="1536" height="1024" alt="Velvet Pulse with Melani Tavares — Tuesdays, Thursdays, Saturdays, 7 to 10 AM Toronto. Coming January 2027. Terças, quintas e sábados, estreia em janeiro de 2027." aria-hidden="true">
+  <iframe id="vv-time-machine-card" title="Time Machine — Explore 80 years of history" data-src="/maquina-do-tempo-anuncio.html?lang=en" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity 2s ease-in-out"></iframe>
 </div>
+<style>#vv-time-machine-card.vv-ad-visible{opacity:1!important;pointer-events:auto!important}@media(prefers-reduced-motion:reduce){#vv-time-machine-card{transition:none!important}}</style>
 <script id="vv-christmas-card-js">
 (function(){
-  const christmas=document.getElementById('vv-christmas-card');
-  const pulse=document.getElementById('vv-velvet-pulse-card');
-  const panel=document.getElementById('vvAdSlot');
-  const expiry=Date.parse('2026-12-26T00:00:00-05:00');
-  const interval=10000;
-  let preferPulse=false;
-  const ready=img=>img.complete && img.naturalWidth>0;
-  function render(){
-    const christmasReady=Date.now()<expiry && ready(christmas);
-    const pulseReady=ready(pulse);
-    const visible=christmasReady && (!preferPulse || !pulseReady)?christmas:pulseReady?pulse:null;
-    panel.classList.toggle('vv-ad-active',!!visible);
-    [christmas,pulse].forEach(img=>{
-      img.classList.toggle('vv-ad-visible',img===visible);
-      img.setAttribute('aria-hidden',String(img!==visible));
-    });
-  }
-  function tick(){
-    if(Date.now()<expiry && ready(christmas) && ready(pulse))preferPulse=!preferPulse;
-    else preferPulse=Date.now()>=expiry;
-    render();
-  }
-  [christmas,pulse].forEach(img=>{img.addEventListener('load',render);img.addEventListener('error',render);});
-  if(Date.now()<expiry)christmas.src=christmas.dataset.src;
-  render();
-  setInterval(tick,interval);
-  const remaining=expiry-Date.now();
-  if(remaining>0)setTimeout(render,remaining);
-  document.addEventListener('visibilitychange',render);
-  window.addEventListener('pageshow',render);
+const christmas=document.getElementById('vv-christmas-card'),pulse=document.getElementById('vv-velvet-pulse-card'),machine=document.getElementById('vv-time-machine-card'),panel=document.getElementById('vvAdSlot');
+const expiry=Date.parse('2026-12-26T00:00:00-05:00');let index=0,loaded=false;
+const ready=img=>img.complete&&img.naturalWidth>0;
+function available(){return [christmas,pulse,machine].filter(el=>el===machine?loaded:el===christmas?Date.now()<expiry&&ready(el):ready(el))}
+function render(){const list=available(),visible=list[index%Math.max(1,list.length)];panel.classList.toggle('vv-ad-active',!!visible);[christmas,pulse,machine].forEach(el=>{el.classList.toggle('vv-ad-visible',el===visible);el.setAttribute('aria-hidden',String(el!==visible));el.inert=el!==visible});machine.tabIndex=visible===machine?0:-1}
+machine.addEventListener('load',()=>{loaded=true;render()});machine.src=machine.dataset.src;
+[christmas,pulse].forEach(el=>{el.addEventListener('load',render);el.addEventListener('error',render)});if(Date.now()<expiry)christmas.src=christmas.dataset.src;
+render();setInterval(()=>{index++;render()},10000);document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);
 })();
 </script>
 <style id="vv-temporary-notice-css">
