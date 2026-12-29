@@ -2672,8 +2672,31 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 #vv-ad-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2s ease-in-out}
 #vv-ad-rotator img.vv-ad-visible{opacity:1}
 @media(prefers-reduced-motion:reduce){#vv-ad-rotator img{transition:none}}
+#vv-new-year-card{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 2s ease-in-out;container-type:inline-size;color:#f8f0ff;background:radial-gradient(ellipse at 95% 5%,#64314f80,transparent 55%),radial-gradient(ellipse at 0 100%,#421d67b0,transparent 60%),#160c27;overflow:hidden}
+#vv-new-year-card.vv-ad-visible{opacity:1}
+#vv-new-year-card .vv-ny-inner{height:100%;display:flex;flex-direction:column;justify-content:center;padding:4.2cqw;gap:2cqw;box-sizing:border-box;border:1px solid #c8a15b;border-radius:13px}
+#vv-new-year-card h2{font-size:clamp(16px,5.5cqw,34px);line-height:1.08;letter-spacing:-.02em;color:#ffe2a9;margin:0;text-align:center}
+#vv-new-year-card .vv-ny-sub{font-size:clamp(10px,3.1cqw,18px);line-height:1.2;color:#f2e1cf;text-align:center;font-weight:700;margin:0}
+#vv-new-year-card .vv-ny-list{display:grid;gap:1.1cqw}
+#vv-new-year-card .vv-ny-row{display:grid;grid-template-columns:17cqw minmax(0,1fr);gap:1.6cqw;align-items:center;border-top:1px solid #c59c6866;padding:1.2cqw 0 0}
+#vv-new-year-card .vv-ny-date{color:#ffd78c;font-weight:800;font-size:clamp(10px,3.4cqw,20px);white-space:nowrap}
+#vv-new-year-card .vv-ny-names{font-size:clamp(10px,3.05cqw,18px);line-height:1.25;color:#fff;margin:0}
+#vv-new-year-card .vv-ny-footer{font-size:clamp(10px,2.8cqw,16px);text-align:center;line-height:1.2;color:#ffe2a9;font-weight:700;margin:0}
+@media(prefers-reduced-motion:reduce){#vv-new-year-card{transition:none}}
 </style>
 <div id="vv-ad-rotator" role="region" aria-label="Anúncios / Announcements">
+  <div id="vv-new-year-card" aria-hidden="true" inert>
+    <div class="vv-ny-inner">
+      <h2><span class="vv-i18n" data-pt="Aviso de Ano Novo" data-en="New Year Announcement">Aviso de Ano Novo</span></h2>
+      <p class="vv-ny-sub"><span class="vv-i18n" data-pt="Rubricas sem emissão · 1–3 jan. 2027" data-en="Shows taking a break · Jan 1–3, 2027">Rubricas sem emissão · 1–3 jan. 2027</span></p>
+      <div class="vv-ny-list">
+        <div class="vv-ny-row"><span class="vv-ny-date">01 JAN</span><p class="vv-ny-names">Top 5 Latino · Arquivos do Inexplicável</p></div>
+        <div class="vv-ny-row"><span class="vv-ny-date">02 JAN</span><p class="vv-ny-names"><span class="vv-i18n" data-pt="Brasil de Norte a Sul · Open Stage · Arquivos do Inexplicável (repetição)" data-en="Brasil de Norte a Sul · Open Stage · Arquivos do Inexplicável (replay)">Brasil de Norte a Sul · Open Stage · Arquivos do Inexplicável (repetição)</span></p></div>
+        <div class="vv-ny-row"><span class="vv-ny-date">03 JAN</span><p class="vv-ny-names"><span class="vv-i18n" data-pt="Backstage Legends · Discos Pedidos · E Se...?" data-en="Backstage Legends · Song Requests · E Se...?">Backstage Legends · Discos Pedidos · E Se...?</span></p></div>
+      </div>
+      <p class="vv-ny-footer"><span class="vv-i18n" data-pt="A rádio continua 24h. Feliz Ano Novo!" data-en="We're still on air 24/7. Happy New Year!">A rádio continua 24h. Feliz Ano Novo!</span></p>
+    </div>
+  </div>
   <img id="vv-christmas-card" data-src="VelvetVerse%20Radio%20-%20Feliz%20Natal.webp" width="1536" height="1024" alt="VelvetVerse Radio — Feliz Natal · Merry Christmas" aria-hidden="true">
   <img id="vv-velvet-pulse-card" src="Velvet-Pulse-Melani-Tavares-Anuncio-2027.webp" width="1536" height="1024" alt="Velvet Pulse with Melani Tavares — Tuesdays, Thursdays, Saturdays, 7 to 10 AM Toronto. Coming January 2027. Terças, quintas e sábados, estreia em janeiro de 2027." aria-hidden="true">
   <iframe id="vv-time-machine-card" title="Time Machine — Explore 80 years of history" data-src="/maquina-do-tempo-anuncio.html?lang=en" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity 2s ease-in-out"></iframe>
@@ -2681,11 +2704,11 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
 <style>#vv-time-machine-card.vv-ad-visible{opacity:1!important;pointer-events:auto!important}@media(prefers-reduced-motion:reduce){#vv-time-machine-card{transition:none!important}}</style>
 <script id="vv-christmas-card-js">
 (function(){
-const christmas=document.getElementById('vv-christmas-card'),pulse=document.getElementById('vv-velvet-pulse-card'),machine=document.getElementById('vv-time-machine-card'),panel=document.getElementById('vvAdSlot');
-const expiry=Date.parse('2026-12-26T00:00:00-05:00');let index=0,loaded=false;
+const newYear=document.getElementById('vv-new-year-card'),christmas=document.getElementById('vv-christmas-card'),pulse=document.getElementById('vv-velvet-pulse-card'),machine=document.getElementById('vv-time-machine-card'),panel=document.getElementById('vvAdSlot');
+const expiry=Date.parse('2026-12-26T00:00:00-05:00'),newYearExpiry=Date.parse('2027-01-04T00:00:00-05:00');let index=0,loaded=false;
 const ready=img=>img.complete&&img.naturalWidth>0;
-function available(){return [christmas,pulse,machine].filter(el=>el===machine?loaded:el===christmas?Date.now()<expiry&&ready(el):ready(el))}
-function render(){const list=available(),visible=list[index%Math.max(1,list.length)];panel.classList.toggle('vv-ad-active',!!visible);[christmas,pulse,machine].forEach(el=>{el.classList.toggle('vv-ad-visible',el===visible);el.setAttribute('aria-hidden',String(el!==visible));el.inert=el!==visible});machine.tabIndex=visible===machine?0:-1}
+function available(){return [newYear,christmas,pulse,machine].filter(el=>el===newYear?Date.now()<newYearExpiry:el===machine?loaded:el===christmas?Date.now()<expiry&&ready(el):ready(el))}
+function render(){const list=available(),visible=list[index%Math.max(1,list.length)];panel.classList.toggle('vv-ad-active',!!visible);[newYear,christmas,pulse,machine].forEach(el=>{el.classList.toggle('vv-ad-visible',el===visible);el.setAttribute('aria-hidden',String(el!==visible));el.inert=el!==visible});machine.tabIndex=visible===machine?0:-1}
 machine.addEventListener('load',()=>{loaded=true;render()});machine.src=machine.dataset.src;
 [christmas,pulse].forEach(el=>{el.addEventListener('load',render);el.addEventListener('error',render)});if(Date.now()<expiry)christmas.src=christmas.dataset.src;
 render();setInterval(()=>{index++;render()},10000);document.addEventListener('visibilitychange',render);window.addEventListener('pageshow',render);
