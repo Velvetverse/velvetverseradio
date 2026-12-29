@@ -3548,6 +3548,13 @@ render();setInterval(()=>{index++;render()},10000);document.addEventListener('vi
     </section>
 
     <div class="requests-page-content">
+<aside id="requests-new-year-notice" role="note" style="margin:0 0 24px;padding:18px 20px;border:1px solid #d7aa60;border-radius:14px;background:linear-gradient(120deg,#281832,#161022);text-align:center;line-height:1.55;color:#fff">
+<strong style="display:block;color:#ffe09a;font-size:19px;margin-bottom:8px"><span class="vv-i18n" data-pt="Aviso especial de Ano Novo" data-en="Special New Year Announcement">Aviso especial de Ano Novo</span></strong>
+<p style="margin:0 0 8px"><span class="vv-i18n" data-pt="Devido às celebrações da passagem de ano, excepcionalmente não haverá edição de Discos Pedidos no domingo, 3 de janeiro de 2027." data-en="Due to the New Year celebrations, there will be no edition of Song Requests on Sunday, January 3, 2027.">Devido às celebrações da passagem de ano, excepcionalmente não haverá edição de Discos Pedidos no domingo, 3 de janeiro de 2027.</span></p>
+<p style="margin:0 0 8px;color:#dfcfe7;font-size:14px"><span class="vv-i18n" data-pt="Os novos pedidos para a edição de 10 de janeiro podem ser enviados a partir de domingo, 3 de janeiro." data-en="New requests for the January 10 edition can be submitted from Sunday, January 3.">Os novos pedidos para a edição de 10 de janeiro podem ser enviados a partir de domingo, 3 de janeiro.</span></p>
+<strong style="color:#ffe09a"><span class="vv-i18n" data-pt="A VelvetVerse Radio deseja a todos um Feliz Ano Novo!" data-en="VelvetVerse Radio wishes everyone a Happy New Year!">A VelvetVerse Radio deseja a todos um Feliz Ano Novo!</span></strong>
+</aside>
+<script>/* Notice expires at midnight in Toronto after the cancelled broadcast. */if(Date.now()>=Date.parse('2027-01-04T05:00:00Z'))document.getElementById('requests-new-year-notice').hidden=true;</script>
       <div class="requests-content-grid">
 
         <section class="requests-card requests-request-card"
@@ -4872,6 +4879,7 @@ loadApprovedComments();
 
   const vvReqT = (pt,en) => window.vvCurrentSiteLang === 'en' ? en : pt;
   const requestsMaxPerSunday = 12;
+  const requestsHolidayClosed = () => Date.now() < Date.parse('2027-01-03T05:00:00Z');
   let requestsAreClosed = false;
   const requestsClosedNotice = document.createElement('div');
   requestsClosedNotice.setAttribute('role', 'status');
@@ -4880,6 +4888,13 @@ loadApprovedComments();
   requestsSubmitButton.before(requestsClosedNotice);
 
   function requestsUpdateCapacity(count) {
+    if (requestsHolidayClosed()) {
+      requestsAreClosed = true;
+      requestsSubmitButton.disabled = true;
+      requestsClosedNotice.style.display = 'none';
+      requestsSubmitButton.innerHTML = '<span>🔒</span> <span class="vv-i18n" data-pt="Pedidos temporariamente encerrados" data-en="Requests temporarily closed">' + vvReqT('Pedidos temporariamente encerrados','Requests temporarily closed') + '</span>';
+      return;
+    }
     requestsAreClosed = count >= requestsMaxPerSunday;
     requestsSubmitButton.disabled = requestsAreClosed;
     const en = window.vvCurrentSiteLang === 'en';
@@ -5070,7 +5085,7 @@ loadApprovedComments();
 
       event.preventDefault();
 
-      if (requestsAreClosed) return;
+      if (requestsAreClosed || requestsHolidayClosed()) return;
 
       requestsFormMessage
         .classList.remove('show');
@@ -5150,6 +5165,10 @@ loadApprovedComments();
   );
 
 
+  if (requestsHolidayClosed()) {
+    requestsUpdateCapacity(0);
+    setTimeout(() => { requestsLoadTargetSunday(); requestsLoadSongs(); }, Math.max(0, Date.parse('2027-01-03T05:00:00Z') - Date.now()));
+  }
   requestsLoadTargetSunday();
   requestsLoadSongs();
 
