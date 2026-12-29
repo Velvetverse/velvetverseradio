@@ -54,7 +54,7 @@ function dailyPrograms(day){
 }
 function activeProgram(t){return dailyPrograms(t.day).find(p=>within(p.start,p.end,t.minutes))||PROGRAMS[0]}
 /* One-off New Year cancellation in Toronto; regular Friday/Saturday broadcasts resume the following week. */
-function segmentScheduled(s,day){return s.days.includes(day.getUTCDay())&&!(s.name==='Arquivos do Inexplicável'&&['2027-01-01','2027-01-02'].includes(day.toISOString().slice(0,10)))}
+function segmentScheduled(s,day){const date=day.toISOString().slice(0,10);return s.days.includes(day.getUTCDay())&&!(s.name==='Arquivos do Inexplicável'&&['2027-01-01','2027-01-02'].includes(date))&&!(s.name==='Brasil de Norte a Sul'&&date==='2027-01-02')}
 function activeSegment(p,t){const d=plusDay(t.date||studioDate(),applicable(p,t.day,t.minutes)!==t.day?-1:0);return p.segments.find(s=>segmentScheduled(s,d)&&within(s.start,s.end,t.minutes))}
 function nextShow(t){
  const now=activeProgram(t),current=activeSegment(now,t)||now,nowKey=current.name+'|'+current.host;
