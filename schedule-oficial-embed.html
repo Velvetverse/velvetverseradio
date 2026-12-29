@@ -53,7 +53,9 @@ function dailyPrograms(day){
  ]);
 }
 function activeProgram(t){return dailyPrograms(t.day).find(p=>within(p.start,p.end,t.minutes))||PROGRAMS[0]}
-function activeSegment(p,t){return p.segments.find(s=>s.days.includes(applicable(p,t.day,t.minutes))&&within(s.start,s.end,t.minutes))}
+/* One-off New Year cancellation in Toronto; regular Friday/Saturday broadcasts resume the following week. */
+function segmentScheduled(s,day){return s.days.includes(day.getUTCDay())&&!(s.name==='Arquivos do Inexplicável'&&['2027-01-01','2027-01-02'].includes(day.toISOString().slice(0,10)))}
+function activeSegment(p,t){const d=plusDay(t.date||studioDate(),applicable(p,t.day,t.minutes)!==t.day?-1:0);return p.segments.find(s=>segmentScheduled(s,d)&&within(s.start,s.end,t.minutes))}
 function nextShow(t){
  const now=activeProgram(t),current=activeSegment(now,t)||now,nowKey=current.name+'|'+current.host;
  const events=[];
@@ -61,13 +63,13 @@ function nextShow(t){
   const day=(t.day+delta)%7;
   for(const p of dailyPrograms(day)){
    events.push({delta,minute:mins(p.start)});
-   for(const seg of p.segments)if(seg.days.includes(day)){events.push({delta,minute:mins(seg.start)});events.push({delta,minute:mins(seg.end)})}
+   for(const seg of p.segments)if(segmentScheduled(seg,plusDay(studioDate(),delta))){events.push({delta,minute:mins(seg.start)});events.push({delta,minute:mins(seg.end)})}
   }
  }
  events.sort((a,b)=>(a.delta*1440+a.minute)-(b.delta*1440+b.minute));
  for(const ev of events){
   if(ev.delta===0&&ev.minute<=t.minutes)continue;
-  const nextDay=(t.day+ev.delta)%7,probe={day:nextDay,minutes:ev.minute};
+  const nextDay=(t.day+ev.delta)%7,probe={day:nextDay,minutes:ev.minute,date:plusDay(studioDate(),ev.delta)};
   const parent=activeProgram(probe),segment=activeSegment(parent,probe),candidate=segment||parent;
   if(candidate.name+'|'+candidate.host!==nowKey)return {show:candidate,time:String(Math.floor(ev.minute/60)).padStart(2,'0')+':'+String(ev.minute%60).padStart(2,'0'),day:nextDay,delta:ev.delta};
  }
@@ -151,7 +153,7 @@ const start=fmt(r.start),end=fmt(r.end);
 row.append(el('div','time',start+' – '+end));const img=el('img','portrait');img.src=p.img;img.alt=tr('Fotografia de ','Photo of ')+p.host;img.loading='lazy';row.append(img);
 const desc=el('div');desc.append(el('div','name',p.emoji+' '+showName(p.name)),el('div','host',p.host));row.append(desc);
 const actions=el('div','reminder-actions');if(live)actions.append(el('div','onair',s?UI[lang].base:UI[lang].onShort));actions.append(reminderButton(p,weekday));row.append(actions);
-const specials=p.segments.filter(s=>s.days.includes(weekday)).map(s=>({s,r:range(s,d)}));
+const specials=p.segments.filter(s=>segmentScheduled(s,d)).map(s=>({s,r:range(s,d)}));
 if(specials.length){const box=el('div','segments');specials.forEach(({s,r})=>{const live=now>=r.start&&now<r.end;const line=el('div','segment'+(live?' active':''));const photo=el('img');photo.src=s.img;photo.alt=tr('Fotografia de ','Photo of ')+s.host;photo.loading='lazy';line.append(photo);const info=el('div','info');info.append(el('strong','',showName(s.name)+(s.name==='Arquivos do Inexplicável'?(weekday===5?'':tr(' · Repetição',' · Replay')):'')),el('small','',s.host));line.append(info,el('span','clock',timeRange(r)));if(live)line.append(el('span','onair',UI[lang].onShort));line.append(reminderButton(s,weekday));box.append(line)});row.append(box)}return row});
 $('list').replaceChildren(...items)}
 draw();setInterval(draw,30000);
