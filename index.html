@@ -2527,6 +2527,63 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
     <div class="app-access-row">
       <div class="tagline"><span class="vv-i18n" data-pt="A MÚSICA NÃO PARA" data-en="MUSIC NEVER STOPS">A MÚSICA NÃO PARA</span></div>
       <div id="vvChristmasFlight" class="vv-christmas-flight"><iframe data-christmas="velvetverse-christmas-paisagem.html?embed=1" title="Feliz Natal e Próspero Ano Novo — Merry Christmas and Happy New Year" scrolling="no" tabindex="-1"></iframe></div>
+<script id="vv-midnight-fireworks-2027">
+(() => {
+ 'use strict';
+ const midnight=Date.parse('2027-01-01T00:00:00-05:00'),end=midnight+20000;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let canvas,ctx,W=0,H=0,dpr=1,particles=[],rockets=[],raf=0,timer=0,prev=0,next=0,finished=false;
+ const colors=['255,211,108','255,236,190','255,78,129','184,104,255','83,191,255','87,242,191','255,154,55'];
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function resize(){if(!canvas)return;W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function burst(x,y,scale=1,col=colors[Math.floor(Math.random()*colors.length)],kind=Math.random()<.25?'willow':'peony'){
+  const total=kind==='willow'?105:90,base=Math.min(W,H)*rnd(.18,.34)*scale;
+  for(let j=0;j<total;j++){const a=j/total*Math.PI*2+rnd(-.05,.05),v=base*rnd(.48,1.18),life=rnd(1.15,2.7)*(kind==='willow'?1.35:1);particles.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,age:0,life,col:j%13===0?'255,248,220':col,kind,sz:rnd(.65,1.8),phase:rnd(0,6.28)})}
+  for(let j=0;j<18;j++){const a=rnd(0,6.283),v=base*rnd(.12,.58);particles.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,age:0,life:rnd(.4,1),col:'255,247,209',kind:'spark',sz:rnd(.6,1.2),phase:0})}
+ }
+ function launch(x,y){rockets.push({sx:Math.max(0,Math.min(W,x+rnd(-W*.1,W*.1))),sy:H+4,x,y,p:0,duration:rnd(.38,.82),col:colors[Math.floor(Math.random()*colors.length)],scale:rnd(.65,1.12)})}
+ function paint(dt){
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  for(let j=rockets.length-1;j>=0;j--){const r=rockets[j];r.p+=dt/r.duration;const p=Math.min(1,r.p),e=p*(2-p),x=r.sx+(r.x-r.sx)*p,y=r.sy+(r.y-r.sy)*e;
+   if(p>=1){burst(r.x,r.y,r.scale,r.col);rockets.splice(j,1);continue}
+   ctx.strokeStyle='rgba('+r.col+',.58)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(r.x-r.sx)*.035,y+Math.min(38,H*.055));ctx.stroke();ctx.fillStyle='#fff0ca';ctx.fillRect(x-1,y-1,2.4,2.4);
+  }
+  for(let j=particles.length-1;j>=0;j--){const p=particles[j];p.age+=dt;if(p.age>=p.life){particles.splice(j,1);continue}
+   p.px=p.x;p.py=p.y;const drag=Math.exp(-(p.kind==='willow'?1.04:1.65)*dt);p.vx*=drag;p.vy=p.vy*drag+(p.kind==='willow'?48:28)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   const a=Math.pow(1-p.age/p.life,.85),tw=.70+.30*Math.sin(p.age*21+p.phase)**2,trail=p.kind==='willow'?3.1:2;
+   ctx.strokeStyle='rgba('+p.col+','+(a*.58)+')';ctx.lineWidth=p.sz*.85;ctx.beginPath();ctx.moveTo(p.x-(p.x-p.px)*trail,p.y-(p.y-p.py)*trail);ctx.lineTo(p.x,p.y);ctx.stroke();
+   ctx.fillStyle='rgba('+p.col+','+(a*tw)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+ }
+ function stop(){cancelAnimationFrame(raf);raf=0;if(canvas){canvas.remove();canvas=null;ctx=null}particles=[];rockets=[];removeEventListener('resize',resize)}
+ function cleanup(){if(finished)return;finished=true;clearTimeout(timer);stop();document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync)}
+ function animate(ms){
+  if(Date.now()>=end){cleanup();return}
+  if(document.hidden||motion.matches){stop();return}
+  const dt=Math.min(.05,Math.max(.001,(ms-prev)/1000));prev=ms;const elapsed=(Date.now()-midnight)/1000;
+  if(elapsed>=next){const n=elapsed<2.5||elapsed>16?8:4+2*Math.floor(Math.random()*2);for(let j=0;j<n;j++)launch(W*rnd(.08,.92),H*rnd(.12,.65));next=elapsed+rnd(.40,.78)}
+  if(particles.length>4400)particles.splice(0,particles.length-4400);paint(dt);raf=requestAnimationFrame(animate);
+ }
+ function start(){
+  if(canvas||document.hidden||motion.matches)return;
+  canvas=document.createElement('canvas');canvas.id='vv-midnight-fireworks';canvas.setAttribute('aria-hidden','true');
+  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;pointer-events:none;background:rgba(0,0,0,.20);';
+  ctx=canvas.getContext('2d');if(!ctx){canvas=null;return}document.body.appendChild(canvas);resize();addEventListener('resize',resize);
+  prev=performance.now();next=0;
+  for(let j=0;j<10;j++)burst(W*(j+.5)/10,H*rnd(.15,.62),rnd(.7,1.05),colors[j%colors.length]);
+  paint(.016);raf=requestAnimationFrame(animate);
+ }
+ function sync(){
+  clearTimeout(timer);if(finished)return;const now=Date.now();
+  if(now>=end){cleanup();return}
+  if(now<midnight){timer=setTimeout(sync,Math.min(2147483647,Math.max(1,midnight-now)));return}
+  if(document.hidden||motion.matches)stop();else start();
+  timer=setTimeout(cleanup,Math.max(1,end-Date.now()));
+ }
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);sync();
+})();
+</script>
 <script id="vv-new-year-2027">
 (() => {
  const slot=document.getElementById('vvChristmasFlight'), frame=slot.querySelector('iframe');
@@ -2539,7 +2596,7 @@ background:#170a29;border:1px solid #ce53fe;border-radius:12px
   if(now>=start) santa?.remove();
   if(now>=end){slot.remove();document.removeEventListener('visibilitychange',refresh);return}
   const next=now>=start;
-  const src=next?'velvetverse-2027.html':frame.dataset.christmas;
+  const src=next?'velvetverse-2027.html?v=20261231b':frame.dataset.christmas;
   if(next) frame.title='Feliz Ano Novo 2027! — Happy New Year 2027!';
   if(frame.getAttribute('src')!==src) frame.src=src;
   timer=setTimeout(refresh,Math.max(50,(next?end:start)-now));
