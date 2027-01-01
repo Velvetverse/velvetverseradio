@@ -1,7 +1,7 @@
 {
   "source": "Shazam Global Latin Chart",
-  "chart_date": "2026-12-31",
-  "week": "2026-12-31",
+  "chart_date": "2027-01-01",
+  "week": "2027-01-01",
   "verified": true,
   "source_url": "https://www.shazam.com/charts/genre/world/latin",
   "songs": [
@@ -25,15 +25,15 @@
     },
     {
       "rank": 4,
-      "title": "INSTA FAMOSA La Bonita & La Placosa\"\"",
-      "artist": "Neton Vega & Michelle Gomez",
-      "id": "6842763653"
+      "title": "Danza Kuduro (feat. Lucenzo)",
+      "artist": "Don Omar & Lucenzo",
+      "id": "1440636498"
     },
     {
       "rank": 5,
-      "title": "NON MI INNAMORERÓ (Brazilian Remix)",
-      "artist": "Pucho, Gordinho Bolado, Mia & Cristy",
-      "id": "6804794133"
+      "title": "INSTA FAMOSA La Bonita & La Placosa\"\"",
+      "artist": "Neton Vega & Michelle Gomez",
+      "id": "6842763653"
     }
   ]
 }
